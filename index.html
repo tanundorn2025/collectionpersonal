@@ -31,7 +31,7 @@ header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-conte
 h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.2px}
 .sub{color:var(--text2);font-size:12.5px;margin-top:2px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:8px 14px;font:600 13px 'Noto Sans Thai';cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:8px 14px;font:600 13px 'Noto Sans Thai',system-ui,sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--line)}
 .btn:hover{filter:brightness(1.08)}
 .themes{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);padding:4px;border-radius:12px}
@@ -47,11 +47,11 @@ h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.2px}
 .filters{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-bottom:16px;box-shadow:var(--shadow);position:sticky;top:0;z-index:20}
 .fg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .fg>span.l{color:var(--muted);font-size:12px;font-weight:500}
-.chip{border:1px solid var(--line);background:var(--surface2);color:var(--text2);border-radius:999px;padding:4px 12px;font:500 12.5px 'Noto Sans Thai';cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--surface2);color:var(--text2);border-radius:999px;padding:4px 12px;font:500 12.5px 'Noto Sans Thai',system-ui,sans-serif;cursor:pointer}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-select,input[type=search]{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:400 13px 'Noto Sans Thai';min-width:150px}
+select,input[type=search]{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:400 13px 'Noto Sans Thai',system-ui,sans-serif;min-width:150px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{background:var(--surface2);color:var(--text2);border:0;padding:6px 12px;font:500 12.5px 'Noto Sans Thai';cursor:pointer}
+.seg button{background:var(--surface2);color:var(--text2);border:0;padding:6px 12px;font:500 12.5px 'Noto Sans Thai',system-ui,sans-serif;cursor:pointer}
 .seg button.on{background:var(--accent);color:var(--accent-ink)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
@@ -126,7 +126,7 @@ table.emp td.l{white-space:normal}
 .card{position:relative}
 .xbtn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text2);cursor:pointer;font-size:15px;line-height:1;z-index:2}
 .xbtn:hover{color:var(--text);border-color:var(--accent)}
-.vbtn{position:absolute;top:10px;right:46px;height:30px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text2);cursor:pointer;font:600 12px 'Noto Sans Thai';z-index:2}
+.vbtn{position:absolute;top:10px;right:46px;height:30px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text2);cursor:pointer;font:600 12px 'Noto Sans Thai',system-ui,sans-serif;z-index:2}
 .vbtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .vbtn:hover{border-color:var(--accent)}
 .card:has(>.xbtn) h3{padding-right:90px}
@@ -137,6 +137,49 @@ table.emp td.l{white-space:normal}
 .fsbox h2{margin:0;font-size:18px}
 .fsbody{flex:1;min-height:0;margin-top:8px;position:relative}
 .fsbody .cv{position:absolute;inset:0;height:auto!important}
+/* ---------- links / menu ---------- */
+.lk{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.lk:hover{color:var(--accent)}
+.menu{position:relative}
+.mlist{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;min-width:250px}
+.mlist.show{display:block}
+.mlist button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:8px 10px;border-radius:8px;font:500 13px 'Noto Sans Thai',system-ui,sans-serif;cursor:pointer}
+.mlist button small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+.mlist button:hover{background:var(--surface2)}
+/* ---------- alerts ---------- */
+.al-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.al-kpi{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;border-left:4px solid var(--line)}
+.al-kpi.on{outline:2px solid var(--accent)}
+.al-kpi .k{color:var(--text2);font-size:12px}.al-kpi .v{font-size:22px;font-weight:700}
+.al-kpi.bad{border-left-color:var(--bad)}.al-kpi.warn{border-left-color:#e0a100}.al-kpi.info{border-left-color:var(--accent)}
+.sev{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700}
+.sev.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.sev.warn{background:color-mix(in srgb,#e0a100 20%,transparent);color:#c98a00}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--line)}
+.dots i.b{background:var(--bad)}.dots i.g{background:var(--good)}
+input[type=number]{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:5px 8px;font:500 13px 'Noto Sans Thai',system-ui,sans-serif;width:70px}
+.flag{color:var(--bad);font-size:11px;font-weight:700;margin-left:4px}
+.mtools{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
+.mback{background:none;border:0;color:var(--accent);font:600 13px 'Noto Sans Thai',system-ui,sans-serif;cursor:pointer;padding:0;margin-bottom:6px}
+.phead{display:none}
+/* ---------- print ---------- */
+@page{size:A4 landscape;margin:9mm}
+@media print{
+  body{background:#fff!important;font-size:11px}
+  .wrap{max-width:none;padding:0}
+  .tools,.drop,.xbtn,.vbtn,.pager button,#prev,#next,.x,.mback,.mtools,.fs,input[type=search],#sortDir{display:none!important}
+  .phead{display:block;margin-bottom:8px;font-size:11px;color:#333}
+  .card,.kpi,.al-kpi{box-shadow:none!important;break-inside:avoid}
+  .grid{break-inside:auto}
+  .tw{max-height:none!important;overflow:visible!important}
+  .filters .chip:not(.on){display:none}
+  body:has(.modal.show)>.wrap{display:none}
+  .modal.show{position:static;display:block;background:none;padding:0}
+  .modal .mbox{max-height:none;overflow:visible;border:0;padding:0;max-width:none}
+  th{position:static}
+}
+body.pm .wrap{max-width:1060px}
 </style>
 </head>
 <body>
@@ -151,6 +194,11 @@ table.emp td.l{white-space:normal}
     <button class="btn ghost" id="btnVals" title="แสดงตัวเลขบนเส้น/แท่งกราฟ"></button>
     <button class="btn ghost" id="btnMask" title="ซ่อนนามสกุลบางส่วนตาม PDPA"></button>
     <button class="btn ghost" id="btnTable" title="สลับมุมมองตารางข้อมูลของกราฟ">▦ ตารางภาค</button>
+    <div class="menu"><button class="btn ghost" id="btnExport" aria-haspopup="true" aria-expanded="false">⬇ ส่งออก ▾</button>
+      <div class="mlist" id="exMenu" role="menu">
+        <button data-x="xlsx" role="menuitem">📗 Excel (.xlsx)<small>สรุป · รายเดือน · ภาค · กลุ่ม · พนักงาน · ต่ำกว่าเกณฑ์ · ข้อมูลดิบ (ตามตัวกรอง)</small></button>
+        <button data-x="print" role="menuitem">🖨 พิมพ์ / บันทึกเป็น PDF<small>หน้าจอปัจจุบัน (ถ้าเปิดหน้ารายละเอียดอยู่ จะพิมพ์เฉพาะหน้านั้น)</small></button>
+      </div></div>
     <button class="btn" id="btnUpload">⬆ อัพโหลดข้อมูลใหม่</button>
   </div>
 </header>
@@ -158,7 +206,7 @@ table.emp td.l{white-space:normal}
 <div class="drop" id="drop">
   <div><b>ลากไฟล์ .xlsx / .csv มาวางที่นี่</b> หรือ <button class="btn" id="pick">เลือกไฟล์</button></div>
   <div class="row">
-    <label class="r"><input type="radio" name="mode" value="merge" checked> เพิ่ม/อัพเดทต่อจากข้อมูลเดิม (เดือน+พนักงานซ้ำ = ใช้ค่าใหม่)</label>
+    <label class="r"><input type="radio" name="mode" value="merge" checked> เพิ่ม/อัพเดทต่อจากข้อมูลเดิม (เดือนที่มีในไฟล์ใหม่ = แทนที่ทั้งเดือน)</label>
     <label class="r"><input type="radio" name="mode" value="replace"> แทนที่ข้อมูลเดิมทั้งหมด</label>
     <button class="btn ghost" id="reset">↺ กลับเป็นข้อมูลตั้งต้น</button>
   </div>
@@ -166,6 +214,7 @@ table.emp td.l{white-space:normal}
   <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
 </div>
 
+<div class="phead" id="phead"></div>
 <div class="filters" id="filters"></div>
 <div class="kpis" id="kpis"></div>
 
@@ -174,17 +223,32 @@ table.emp td.l{white-space:normal}
 </div>
 
 <div class="grid">
+  <div class="card c12" id="alertCard">
+    <h3>🚨 แจ้งเตือน: ต่ำกว่าเกณฑ์ <span id="alTitle" style="color:var(--muted);font-weight:400;font-size:12.5px"></span></h3>
+    <div class="tb">
+      <div class="fg"><span class="l">วัดจาก</span><div class="seg" id="segAM"><button data-v="pctAmt">% ค่างวด</button><button data-v="pctCnt">% สัญญา</button></div></div>
+      <div class="fg"><label class="l" for="thrIn">เกณฑ์ขั้นต่ำ</label><input type="number" id="thrIn" min="1" max="100" step="1" inputmode="numeric"><span class="l">%</span></div>
+      <div class="fg"><label class="l" for="thrN">แจ้งเตือนเมื่อต่ำกว่าเกณฑ์ติดกัน</label><select id="thrN"></select><span class="l">เดือน</span></div>
+      <div class="fg"><span class="l">แสดง</span><div class="seg" id="segAV"><button data-v="emp">พนักงาน</button><button data-v="grp">กลุ่ม</button></div></div>
+    </div>
+    <div class="al-kpis" id="alKpis"></div>
+    <div class="tsum" id="alSum"></div>
+    <div class="tw" style="max-height:440px"><table id="alTbl"></table></div>
+  </div>
+</div>
+
+<div class="grid">
   <div class="card c6"><h3>แนวโน้ม % เก็บได้รายเดือน</h3><div class="hint">เส้น = % ค่างวด (เก็บได้ ÷ เป้า) และ % สัญญา ของข้อมูลที่เลือก</div><div class="cv"><canvas id="chTrend"></canvas></div></div>
   <div class="card c6"><h3>ยอดเป้า vs ยอดเก็บได้รายเดือน (ล้านบาท)</h3><div class="hint">แท่งเทียบเป้ากับที่เก็บได้จริง</div><div class="cv"><canvas id="chAmt"></canvas></div></div>
 </div>
 
 <div class="grid">
-  <div class="card c6"><h3>เปรียบเทียบรายภาค</h3><div class="hint">% ค่างวด และ % สัญญา ที่เก็บได้</div><div class="legend" id="lgRegion"></div><div class="cv"><canvas id="chRegion"></canvas></div></div>
-  <div class="card c6"><h3>แนวโน้ม % ค่างวด แยกภาค</h3><div class="hint">ดูว่าภาคไหนดีขึ้น/แย่ลงเมื่อเวลาผ่านไป</div><div class="legend" id="lgRegion2"></div><div class="cv"><canvas id="chRegionTrend"></canvas></div></div>
+  <div class="card c6"><h3>เปรียบเทียบรายภาค</h3><div class="hint">% ค่างวด และ % สัญญา ที่เก็บได้ · เส้นประแดง = เกณฑ์ · คลิกแท่งเพื่อเจาะลึกรายภาค</div><div class="legend" id="lgRegion"></div><div class="cv"><canvas id="chRegion"></canvas></div></div>
+  <div class="card c6"><h3>แนวโน้ม % ค่างวด แยกภาค</h3><div class="hint">รูปทรง = ภาค · เส้นประ = ภาพรวมตามภาคที่เลือก · ป้ายท้ายเส้น = ค่าล่าสุด</div><div class="legend" id="lgRegion2"></div><div class="cv"><canvas id="chRegionTrend"></canvas></div></div>
 </div>
 
 <div class="grid">
-  <div class="card c12" id="regionTableCard" style="display:none"><h3>ตารางสรุปรายภาค</h3><div class="tw" id="regionTable"></div></div>
+  <div class="card c12" id="regionTableCard" style="display:none"><h3>ตารางสรุปรายภาค <span style="color:var(--muted);font-weight:400;font-size:12.5px">— คลิกแถวเพื่อเจาะลึก</span></h3><div class="tw" id="regionTable"></div></div>
 </div>
 
 <div class="grid">
@@ -199,7 +263,7 @@ table.emp td.l{white-space:normal}
 
 <div class="grid">
   <div class="card c6"><h3 id="tEmpRank">อันดับพนักงาน</h3><div class="legend" id="lgRegion3"></div><div class="cv tall"><canvas id="chEmp"></canvas></div></div>
-  <div class="card c6"><h3 id="tGrpRank">อันดับกลุ่ม</h3><div class="hint">สีตามภาคของกลุ่ม</div><div class="cv tall"><canvas id="chGrp"></canvas></div></div>
+  <div class="card c6"><h3 id="tGrpRank">อันดับกลุ่ม</h3><div class="hint">สีตามภาคของกลุ่ม · คลิกแท่งเพื่อเจาะลึกรายกลุ่ม</div><div class="cv tall"><canvas id="chGrp"></canvas></div></div>
 </div>
 
 <div class="grid">
@@ -299,8 +363,21 @@ function orderMonths(set){
   return s.map((_,k)=>MONTHS_TH[s[(start+k)%s.length]]);
 }
 
+// number cells may arrive as "1,234.50", " 1234 " or "-" from CSV/Excel exports
+function num(v){if(typeof v==='number')return isFinite(v)?v:0;const t=String(v??'').replace(/[,\s฿]/g,'');if(!t||t==='-')return 0;const n=+t;return isFinite(n)?n:NaN}
+const MONTHS_AB=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+// month cell → full Thai month name: accepts full/abbreviated names (with or without year) and Excel date serials
+function normMonth(v){
+  if(typeof v==='number'&&v>20000&&typeof XLSX!=='undefined'){const d=XLSX.SSF.parse_date_code(v);if(d&&d.m)return MONTHS_TH[d.m-1]}
+  if(v instanceof Date&&!isNaN(v))return MONTHS_TH[v.getMonth()];
+  let t=String(v??'').trim();if(!t)return '';
+  if(MONTHS_TH.includes(t))return t;
+  const full=MONTHS_TH.find(m=>t.startsWith(m));if(full)return full;
+  const ns=t.replace(/\s+/g,'');const ab=MONTHS_AB.findIndex(a=>ns.startsWith(a)||ns.startsWith(a.replace(/\.$/,'')));
+  return ab>=0?MONTHS_TH[ab]:t;
+}
 function loadRows(rows){
-  RAW=rows.map(r=>({m:String(r[0]).trim(),emp:String(r[1]).trim(),reg:String(r[2]).trim(),grp:String(r[3]).trim(),nC:+r[4]||0,nOk:+r[5]||0,tgt:+r[6]||0,got:+r[7]||0}))
+  RAW=rows.map(r=>({m:normMonth(r[0]),emp:String(r[1]).trim(),reg:String(r[2]).trim(),grp:String(r[3]).trim(),nC:num(r[4])||0,nOk:num(r[5])||0,tgt:num(r[6])||0,got:num(r[7])||0}))
           .filter(r=>r.m&&r.emp);
   monthsAll=orderMonths(new Set(RAW.map(r=>r.m)));
   regionsAll=[...new Set(RAW.map(r=>r.reg))].sort((a,b)=>a.localeCompare(b,'th',{numeric:true}));
@@ -318,17 +395,17 @@ function empStats(rows){
   for(const [emp,rs] of g){
     const a=agg(rs);
     const last=rs.slice().sort((x,y)=>monthsAll.indexOf(y.m)-monthsAll.indexOf(x.m))[0];
-    const byM={};for(const r of rs){byM[r.m]=agg(groupBy(rs,x=>x.m).get(r.m))}
+    const byM={};for(const [m,mr] of groupBy(rs,x=>x.m))byM[m]=agg(mr);
     out.push({emp,reg:last.reg,grp:last.grp,months:Object.keys(byM).length,byM,...a});
   }
   return out;
 }
 
 /* ---------- theme ---------- */
-function setTheme(t){
+function setTheme(t,persist=true){
   theme=t;document.documentElement.setAttribute('data-theme',t==='midnight'?'':t);
   [...$('themes').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  try{localStorage.setItem('dash_theme',t)}catch(e){}
+  if(persist)try{localStorage.setItem('dash_theme',t)}catch(e){}
   if(RAW.length)render();
 }
 function buildThemes(){
@@ -343,7 +420,7 @@ function buildFilters(){
   $('filters').innerHTML=`
    <div class="fg"><span class="l">เดือน</span>${monthsAll.map(m=>`<button class="chip ${F.months.has(m)?'on':''}" data-m="${esc(m)}">${esc(m)}</button>`).join('')}<button class="chip" data-m="__all">ทั้งหมด</button></div>
    <div class="fg"><span class="l">ภาค</span>${regionsAll.map(r=>`<button class="chip ${F.regions.has(r)?'on':''}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>
-   <div class="fg"><span class="l">กลุ่ม</span><select id="selG"><option value="all">ทุกกลุ่ม (${groups.length})</option>${groups.map(g=>`<option ${F.group===g?'selected':''} value="${esc(g)}">${esc(g)}</option>`).join('')}</select></div>`;
+   <div class="fg"><span class="l">กลุ่ม</span><select id="selG"><option value="all">ทุกกลุ่ม (${groups.length})</option>${groups.map(g=>`<option ${F.group===g?'selected':''} value="${esc(g)}">${esc(g)}</option>`).join('')}</select>${F.group!=='all'?`<button class="btn ghost" style="padding:5px 10px" data-og="${esc(F.group)}">🔍 เจาะลึกกลุ่มนี้</button>`:''}</div>`;
 }
 $('filters').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;
@@ -376,7 +453,7 @@ function applyVals(id,cfg){
   if(!FMT[id])return cfg;const on=isOn(id);
   cfg.options=cfg.options||{};cfg.options.plugins=cfg.options.plugins||{};
   cfg.options.plugins.valLabels={fmt:FMT[id],on};
-  if(on){cfg.options.layout={padding:{top:20,right:horizOf(cfg)?52:12}};const sc=cfg.options.scales;
+  if(on){const cur=(cfg.options.layout&&cfg.options.layout.padding)||{};cfg.options.layout={padding:{top:20,right:Math.max(cur.right||0,horizOf(cfg)?52:12)}};const sc=cfg.options.scales;
     if(sc&&!horizOf(cfg)){if(sc.y){sc.y.grace='10%';if(sc.y.beginAtZero||sc.y.suggestedMin===0||sc.y.min===0)sc.y.min=0}if(cfg.type==='line'&&sc.x)sc.x.offset=true}}
   return cfg;
 }
@@ -390,7 +467,7 @@ function mk(id,cfg){
   if(charts[id])charts[id].destroy();
   const txt=css('--text2'),grid=css('--line');
   Chart.defaults.font.family="'Noto Sans Thai',sans-serif";Chart.defaults.color=txt;
-  cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:{duration:400}},cfg.options||{});
+  cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:printing?false:{duration:400}},cfg.options||{});
   cfg.options.plugins=Object.assign({legend:{display:false}},cfg.options.plugins||{});
   cfg.options.plugins.tooltip=Object.assign({backgroundColor:css('--surface2'),titleColor:css('--text'),bodyColor:css('--text2'),borderColor:css('--line'),borderWidth:1,padding:10,boxPadding:4},cfg.options.plugins.tooltip||{});
   if(cfg.options.scales){for(const k in cfg.options.scales){const s=cfg.options.scales[k];s.grid=Object.assign({color:grid,drawTicks:false},s.grid||{});s.border={display:false};s.ticks=Object.assign({color:txt},s.ticks||{})}}
@@ -400,10 +477,21 @@ function mk(id,cfg){
 const pctTick=v=>(v*100).toFixed(0)+'%';
 /* ---------- value labels plugin ---------- */
 const FMT={
-  chTrend:v=>pc(v),chAmt:v=>v.toFixed(1),chRegion:v=>pc(v),chRegionTrend:v=>pc(v,0),
+  chTrend:v=>pc(v),chAmt:v=>v.toFixed(1),chRegion:v=>pc(v),chRegionTrend:v=>pc(v),
   chEmp:v=>metric==='got'?money(v):pc(v),chGrp:v=>metric==='got'?money(v):pc(v),chDist:v=>String(v),
   chEm:v=>pc(v,0),chEm3:v=>pc(v,0),chEm2:v=>money(v),chEm4:v=>nf(v)
 };
+Chart.register({id:'endLabels',afterDatasetsDraw(chart,args,o){
+  if(!o||!o.on)return;const ctx=chart.ctx,items=[];
+  chart.data.datasets.forEach((ds,di)=>{
+    if(!chart.isDatasetVisible(di))return;const meta=chart.getDatasetMeta(di);
+    for(let i=ds.data.length-1;i>=0;i--){const v=ds.data[i];if(v!==null&&v!==undefined&&!isNaN(v)){const el=meta.data[i];items.push({x:el.x+12,y:el.y,s:`${ds.label} ${o.fmt(v)}`.trim(),c:(ds.borderDash&&ds.borderDash.length)?css('--text2'):ds.borderColor});break}}
+  });
+  items.sort((a,b)=>a.y-b.y);let prev=-1e9;
+  ctx.save();ctx.font="700 12px 'Noto Sans Thai',sans-serif";ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle=css('--surface');
+  items.forEach(p=>{const y=Math.max(p.y,prev+15);prev=y;ctx.fillStyle=p.c;ctx.strokeText(p.s,p.x,y);ctx.fillText(p.s,p.x,y)});
+  ctx.restore();
+}});
 Chart.register({id:'valLabels',afterDatasetsDraw(chart,args,o){
   if(!o||!o.on||!o.fmt)return;
   const ctx=chart.ctx,horiz=chart.options.indexAxis==='y';
@@ -444,9 +532,10 @@ function render(){
   const rows=filtered();
   const selMonths=monthsAll.filter(m=>F.months.has(m));
   $('subtitle').textContent=`ข้อมูล ${monthsAll[0]} – ${monthsAll[monthsAll.length-1]} · ${nf(RAW.length)} แถว · ${new Set(RAW.map(r=>r.emp)).size} พนักงาน · ${new Set(RAW.map(r=>r.grp)).size} กลุ่ม · กำลังแสดง ${nf(rows.length)} แถว`;
-  if(!rows.length){$('kpis').innerHTML='<div class="empty">ไม่มีข้อมูลตามตัวกรอง</div>';return}
-  drawKpis(rows,selMonths);drawInsights(rows,selMonths);drawTrend(rows,selMonths);drawRegion(rows,selMonths);
+  if(!rows.length){$('kpis').innerHTML='<div class="empty">ไม่มีข้อมูลตามตัวกรอง</div>';for(const k in charts){if(!/^chEm|^chMd/.test(k)){charts[k].destroy();delete charts[k]}}$('insights').innerHTML='';$('tbl').innerHTML='';$('pgInfo').textContent='';drawAlerts([],[]);return}
+  drawKpis(rows,selMonths);drawInsights(rows,selMonths);drawAlerts(rows,selMonths);drawTrend(rows,selMonths);drawRegion(rows,selMonths);
   drawRanks(rows);drawDistScatter(rows);drawMovers(rows,selMonths);drawQuad(rows);drawTable(rows);
+  $('phead').textContent=`พิมพ์เมื่อ ${new Date().toLocaleString('th-TH')} · เดือน: ${selMonths.join(', ')} · ภาค: ${regionsAll.filter(r=>F.regions.has(r)).join(', ')} · กลุ่ม: ${F.group==='all'?'ทุกกลุ่ม':F.group} · เกณฑ์ % ค่างวด ${pc(AL.thr.pctAmt,0)} / % สัญญา ${pc(AL.thr.pctCnt,0)}${maskOn?' · ซ่อนนามสกุล':''}`;
   $('foot').textContent='% ค่างวด = ยอดเก็บได้ ÷ เป้าค่างวด และ % สัญญา = สัญญาที่เก็บได้ ÷ สัญญาทั้งหมด คำนวณแบบถ่วงน้ำหนักจากยอดรวม (ไม่ใช่เฉลี่ยของ %) · อัพโหลดไฟล์ใหม่ได้ที่ปุ่มมุมขวาบน';
 }
 
@@ -456,7 +545,7 @@ function drawKpis(rows,sm){
   if(sm.length>=2){
     const l=agg(rows.filter(r=>r.m===sm[sm.length-1])),p=agg(rows.filter(r=>r.m===sm[sm.length-2]));
     const d=(l.pctAmt-p.pctAmt)*100;
-    delta=`<span class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)} จุด</span> ${sm[sm.length-1]} vs ${sm[sm.length-2]}`;
+    delta=`<span class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)} จุด</span> ${esc(sm[sm.length-1])} vs ${esc(sm[sm.length-2])}`;
   }
   const K=[['เป้าค่างวดรวม',money(a.tgt),'บาท'],['เก็บได้ค่างวดรวม',money(a.got),'บาท'],['% ค่างวดที่เก็บได้',pc(a.pctAmt),delta],['% สัญญาที่เก็บได้',pc(a.pctCnt),`${nf(a.nOk)} / ${nf(a.nC)} สัญญา`],['พนักงาน',nf(emps)+' คน','เฉลี่ยเก็บได้ '+money(a.got/emps)+'/คน'],['กลุ่ม',nf(new Set(rows.map(r=>r.grp)).size),`${new Set(rows.map(r=>r.reg)).size} ภาค`]];
   $('kpis').innerHTML=K.map(([k,v,d])=>`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
@@ -465,14 +554,14 @@ function drawKpis(rows,sm){
 function drawInsights(rows,sm){
   const out=[];
   const byR=[...groupBy(rows,r=>r.reg)].map(([k,v])=>[k,agg(v)]).sort((a,b)=>b[1].pctAmt-a[1].pctAmt);
-  if(byR.length>1)out.push(`<b>${byR[0][0]}</b> เก็บได้ดีที่สุด (${pc(byR[0][1].pctAmt)}) ต่ำสุดคือ <b>${byR[byR.length-1][0]}</b> (${pc(byR[byR.length-1][1].pctAmt)}) — ห่างกัน ${((byR[0][1].pctAmt-byR[byR.length-1][1].pctAmt)*100).toFixed(1)} จุด`);
+  if(byR.length>1)out.push(`<b>${esc(byR[0][0])}</b> เก็บได้ดีที่สุด (${pc(byR[0][1].pctAmt)}) ต่ำสุดคือ <b>${esc(byR[byR.length-1][0])}</b> (${pc(byR[byR.length-1][1].pctAmt)}) — ห่างกัน ${((byR[0][1].pctAmt-byR[byR.length-1][1].pctAmt)*100).toFixed(1)} จุด`);
   const es=empStats(rows).filter(e=>e.tgt>=50000).sort((a,b)=>b.pctAmt-a.pctAmt);
   if(es.length>2)out.push(`พนักงาน % ค่างวดสูงสุด: <b>${esc(shortName(es[0].emp))}</b> (${esc(es[0].grp)}) ${pc(es[0].pctAmt)} · ต่ำสุด: <b>${esc(shortName(es[es.length-1].emp))}</b> (${esc(es[es.length-1].grp)}) ${pc(es[es.length-1].pctAmt)}`);
   const top=empStats(rows).sort((a,b)=>b.got-a.got)[0];
   if(top)out.push(`ยอดเก็บได้รวมสูงสุด: <b>${esc(shortName(top.emp))}</b> ${nf(top.got)} บาท`);
   if(sm.length>=2){
     const t=sm.map(m=>agg(rows.filter(r=>r.m===m)).pctAmt);const d=t[t.length-1]-t[0];
-    out.push(`แนวโน้ม ${sm[0]} → ${sm[sm.length-1]}: % ค่างวด <span class="${d>=0?'up':'dn'}">${d>=0?'เพิ่มขึ้น':'ลดลง'} ${Math.abs(d*100).toFixed(1)} จุด</span> (${pc(t[0])} → ${pc(t[t.length-1])})`);
+    out.push(`แนวโน้ม ${esc(sm[0])} → ${esc(sm[sm.length-1])}: % ค่างวด <span class="${d>=0?'up':'dn'}">${d>=0?'เพิ่มขึ้น':'ลดลง'} ${Math.abs(d*100).toFixed(1)} จุด</span> (${pc(t[0])} → ${pc(t[t.length-1])})`);
   }
   const a=agg(rows);const below=es.filter(e=>e.pctAmt<a.pctAmt-0.1).length;
   if(es.length)out.push(`มีพนักงาน <b>${below}</b> คน (${pc(below/es.length,0)}) ที่ต่ำกว่าค่าเฉลี่ยรวมมากกว่า 10 จุด — กลุ่มเป้าหมายที่ควรติดตามเป็นพิเศษ`);
@@ -485,8 +574,9 @@ function drawTrend(rows,sm){
   mk('chTrend',{type:'line',data:{labels:sm,datasets:[
     {label:'% ค่างวด',data:a.map(x=>x.pctAmt),borderColor:col[0],backgroundColor:col[0],borderWidth:2.5,tension:.3,pointRadius:5,pointBorderColor:css('--surface'),pointBorderWidth:2,pointHoverRadius:7},
     {label:'% สัญญา',data:a.map(x=>x.pctCnt),borderColor:col[1],backgroundColor:col[1],borderWidth:2.5,tension:.3,pointRadius:5,pointBorderColor:css('--surface'),pointBorderWidth:2,pointHoverRadius:7}]},
-    options:{interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${pc(c.parsed.y)}`}}},
-      scales:{y:{ticks:{callback:pctTick},suggestedMin:0},x:{grid:{display:false}}}}});
+    options:{interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${pc(c.parsed.y)}`}},
+      refLines:{lines:[refLine('pctAmt',col[0]),refLine('pctCnt',col[1])]}},
+      scales:{y:{ticks:{callback:pctTick},suggestedMin:0,suggestedMax:Math.max(AL.thr.pctAmt,AL.thr.pctCnt)*1.05},x:{grid:{display:false}}}}});
   mk('chAmt',{type:'bar',data:{labels:sm,datasets:[
     {label:'เป้า',data:a.map(x=>x.tgt/1e6),backgroundColor:css('--muted')+'88',borderRadius:{topLeft:4,topRight:4},borderSkipped:false,maxBarThickness:34},
     {label:'เก็บได้',data:a.map(x=>x.got/1e6),backgroundColor:col[2],borderRadius:{topLeft:4,topRight:4},borderSkipped:false,maxBarThickness:34}]},
@@ -496,15 +586,18 @@ function drawTrend(rows,sm){
 function drawRegion(rows,sm){
   const regs=regionsAll.filter(r=>F.regions.has(r));
   const ag=regs.map(r=>agg(rows.filter(x=>x.reg===r)));
-  regionLegend('lgRegion');regionLegend('lgRegion2');regionLegend('lgRegion3');regionLegend('lgRegion4');
+  regionLegend('lgRegion');regionLegend('lgRegion2');$('lgRegion2').insertAdjacentHTML('beforeend','<span><svg width="20" height="10" style="vertical-align:-1px;margin-right:5px"><line x1="0" y1="5" x2="20" y2="5" stroke="'+css('--text2')+'" stroke-width="2" stroke-dasharray="5 3"/></svg>ภาพรวม</span>');regionLegend('lgRegion3');regionLegend('lgRegion4');
   mk('chRegion',{type:'bar',data:{labels:regs,datasets:[
     {label:'% ค่างวด',data:ag.map(x=>x.pctAmt),backgroundColor:regs.map(regColor),borderRadius:{topLeft:4,topRight:4},borderSkipped:false,maxBarThickness:46},
     {label:'% สัญญา',data:ag.map(x=>x.pctCnt),backgroundColor:regs.map(r=>regColor(r)+'66'),borderColor:regs.map(regColor),borderWidth:1.5,borderRadius:{topLeft:4,topRight:4},borderSkipped:false,maxBarThickness:46}]},
-    options:{plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${pc(c.parsed.y)}`}}},scales:{y:{ticks:{callback:pctTick},beginAtZero:true},x:{grid:{display:false}}}}});
+    options:{onClick:(ev,els)=>{if(els.length)openRegion(regs[els[0].index])},onHover:(ev,els)=>{ev.native.target.style.cursor=els.length?'pointer':'default'},
+      plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${pc(c.parsed.y)}`}},refLines:{lines:[refLine('pctAmt'),refLine('pctCnt',css('--muted'))]}},
+      scales:{y:{ticks:{callback:pctTick},beginAtZero:true,suggestedMax:Math.max(AL.thr.pctAmt,AL.thr.pctCnt)*1.05},x:{grid:{display:false}}}}});
   // fill = % ค่างวด (solid) · outline = % สัญญา (light)
-  mk('chRegionTrend',{type:'line',data:{labels:sm,datasets:regs.map(r=>({label:r,data:sm.map(m=>{const x=rows.filter(q=>q.reg===r&&q.m===m);return x.length?agg(x).pctAmt:null}),borderColor:regColor(r),backgroundColor:regColor(r),borderWidth:2.5,tension:.3,pointRadius:5,pointBorderColor:css('--surface'),pointBorderWidth:2,spanGaps:true}))},
-    options:{interaction:{mode:'index',intersect:false},plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${pc(c.parsed.y)}`}}},scales:{y:{ticks:{callback:pctTick}},x:{grid:{display:false}}}}});
-  $('regionTable').innerHTML=`<table><thead><tr><th class="l">ภาค</th><th>พนักงาน</th><th>กลุ่ม</th><th>เป้า</th><th>เก็บได้</th><th>% ค่างวด</th><th>สัญญาทั้งหมด</th><th>เก็บได้</th><th>% สัญญา</th></tr></thead><tbody>${regs.map((r,i)=>{const rr=rows.filter(x=>x.reg===r);const a=ag[i];return `<tr style="cursor:default"><td class="l">${regSym(r,12)}${esc(r)}</td><td>${new Set(rr.map(x=>x.emp)).size}</td><td>${new Set(rr.map(x=>x.grp)).size}</td><td>${nf(a.tgt)}</td><td>${nf(a.got)}</td><td>${pc(a.pctAmt)}</td><td>${nf(a.nC)}</td><td>${nf(a.nOk)}</td><td>${pc(a.pctCnt)}</td></tr>`}).join('')}</tbody></table>`;
+  const ovr=sm.map(m=>{const x=rows.filter(q=>q.m===m);return x.length?agg(x).pctAmt:null});
+  mk('chRegionTrend',{type:'line',data:{labels:sm,datasets:[...regs.map(r=>({label:r,data:sm.map(m=>{const x=rows.filter(q=>q.reg===r&&q.m===m);return x.length?agg(x).pctAmt:null}),borderColor:regColor(r),backgroundColor:regColor(r),borderWidth:2.5,tension:.25,pointStyle:regStyle(r),pointRadius:regStyle(r)==='circle'?5:regStyle(r)==='rect'?4.5:6.5,pointHoverRadius:9,pointBorderColor:css('--surface'),pointBorderWidth:1.5,spanGaps:true})),{label:'ภาพรวม',data:ovr,borderColor:css('--text2'),backgroundColor:css('--text2'),borderWidth:2,borderDash:[6,4],tension:.25,pointRadius:0,pointHoverRadius:4,spanGaps:true}]},
+    options:{layout:{padding:{right:128}},interaction:{mode:'index',intersect:false},plugins:{endLabels:{on:true,fmt:v=>isOn('chRegionTrend')?'':pc(v)},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${pc(c.parsed.y)}`}},refLines:{lines:[refLine('pctAmt')]}},scales:{y:{ticks:{callback:pctTick},suggestedMax:AL.thr.pctAmt*1.05},x:{grid:{display:false}}}}});
+  $('regionTable').innerHTML=`<table><thead><tr><th class="l">ภาค</th><th>พนักงาน</th><th>กลุ่ม</th><th>เป้า</th><th>เก็บได้</th><th>% ค่างวด</th><th>สัญญาทั้งหมด</th><th>เก็บได้</th><th>% สัญญา</th></tr></thead><tbody>${regs.map((r,i)=>{const rr=rows.filter(x=>x.reg===r);const a=ag[i];return `<tr data-or="${esc(r)}"><td class="l">${regSym(r,12)}${esc(r)}</td><td>${new Set(rr.map(x=>x.emp)).size}</td><td>${new Set(rr.map(x=>x.grp)).size}</td><td>${nf(a.tgt)}</td><td>${nf(a.got)}</td><td>${pc(a.pctAmt)}</td><td>${nf(a.nC)}</td><td>${nf(a.nOk)}</td><td>${pc(a.pctCnt)}</td></tr>`}).join('')}</tbody></table>`;
 }
 
 function mval(o){return metric==='got'?o.got:metric==='pctCnt'?o.pctCnt:o.pctAmt}
@@ -517,13 +610,13 @@ function drawRanks(rows){
   $('tEmpRank').textContent=`พนักงาน ${rankMode==='top'?'สูงสุด':'ต่ำสุด'} ${es.length} คน — ${mlabel}`;
   const avg=agg(rows);
   mk('chEmp',{type:'bar',data:{labels:es.map(e=>shortName(e.emp)),datasets:[{data:es.map(mval),backgroundColor:es.map(e=>regColor(e.reg)),borderRadius:{topRight:4,bottomRight:4},borderSkipped:false,barThickness:16}]},
-    options:{indexAxis:'y',onClick:(ev,els)=>{if(els.length)openEmp(es[els[0].index].emp)},plugins:{tooltip:{callbacks:{title:c=>maskName(es[c[0].dataIndex].emp),label:c=>{const e=es[c.dataIndex];return [` ${mlabel}: ${mfmt(mval(e))}`,` ${e.reg} · ${e.grp}`,` เป้า ${nf(e.tgt)} · เก็บได้ ${nf(e.got)}`]}}}},
-      scales:{x:{ticks:{callback:v=>metric==='got'?money(v):pctTick(v)},beginAtZero:true},y:{grid:{display:false},ticks:{autoSkip:false,font:{size:11}}}}}});
+    options:{indexAxis:'y',onClick:(ev,els)=>{if(els.length)openEmp(es[els[0].index].emp)},plugins:{tooltip:{callbacks:{title:c=>maskName(es[c[0].dataIndex].emp),label:c=>{const e=es[c.dataIndex];return [` ${mlabel}: ${mfmt(mval(e))}`,` ${e.reg} · ${e.grp}`,` เป้า ${nf(e.tgt)} · เก็บได้ ${nf(e.got)}`]}}},refLines:{lines:metric==='got'?[]:[refLine(metric)]}},
+      scales:{x:{ticks:{callback:v=>metric==='got'?money(v):pctTick(v)},beginAtZero:true,suggestedMax:metric==='got'?undefined:AL.thr[metric]*1.05},y:{grid:{display:false},ticks:{autoSkip:false,font:{size:11}}}}}});
   const gs=[...groupBy(rows,r=>r.grp)].map(([g,v])=>({g,reg:v[0].reg,...agg(v),n:new Set(v.map(x=>x.emp)).size})).filter(x=>x.tgt>=100000).sort((a,b)=>dir*(mval(a)-mval(b))).slice(0,N);
   $('tGrpRank').textContent=`กลุ่ม ${rankMode==='top'?'สูงสุด':'ต่ำสุด'} ${gs.length} กลุ่ม — ${mlabel}`;
   mk('chGrp',{type:'bar',data:{labels:gs.map(x=>x.g),datasets:[{data:gs.map(mval),backgroundColor:gs.map(x=>regColor(x.reg)),borderRadius:{topRight:4,bottomRight:4},borderSkipped:false,barThickness:16}]},
-    options:{indexAxis:'y',onClick:(ev,els)=>{if(els.length){F.group=gs[els[0].index].g;F.regions=new Set([gs[els[0].index].reg]);render();window.scrollTo({top:0,behavior:'smooth'})}},plugins:{tooltip:{callbacks:{label:c=>{const x=gs[c.dataIndex];return [` ${mlabel}: ${mfmt(mval(x))}`,` ${x.reg} · ${x.n} คน`,` เป้า ${nf(x.tgt)} · เก็บได้ ${nf(x.got)}`]}}}},
-      scales:{x:{ticks:{callback:v=>metric==='got'?money(v):pctTick(v)},beginAtZero:true},y:{grid:{display:false},ticks:{autoSkip:false,font:{size:11}}}}}});
+    options:{indexAxis:'y',onClick:(ev,els)=>{if(els.length)openGroup(gs[els[0].index].g)},onHover:(ev,els)=>{ev.native.target.style.cursor=els.length?'pointer':'default'},plugins:{tooltip:{callbacks:{label:c=>{const x=gs[c.dataIndex];return [` ${mlabel}: ${mfmt(mval(x))}`,` ${x.reg} · ${x.n} คน`,` เป้า ${nf(x.tgt)} · เก็บได้ ${nf(x.got)}`]}}},refLines:{lines:metric==='got'?[]:[refLine(metric)]}},
+      scales:{x:{ticks:{callback:v=>metric==='got'?money(v):pctTick(v)},beginAtZero:true,suggestedMax:metric==='got'?undefined:AL.thr[metric]*1.05},y:{grid:{display:false},ticks:{autoSkip:false,font:{size:11}}}}}});
 }
 
 function drawDistScatter(rows){
@@ -537,7 +630,7 @@ function drawDistScatter(rows){
   const ds=regs.map(r=>({label:r,data:es.filter(e=>e.reg===r).map(e=>({x:e.tgt,y:e.pctAmt,e})),backgroundColor:regColor(r)+'e0',borderColor:css('--surface'),borderWidth:1.2,pointStyle:regStyle(r),pointRadius:regStyle(r)==='circle'?5.5:regStyle(r)==='rect'?5:7,pointHoverRadius:9}));
   ds.push({type:'line',label:'เฉลี่ยรวม',data:[{x:0,y:a.pctAmt},{x:maxT*1.05,y:a.pctAmt}],borderColor:css('--text2'),borderDash:[6,5],borderWidth:1.5,pointRadius:0,hoverRadius:0});
   mk('chScatter',{type:'scatter',data:{datasets:ds},options:{onClick:(ev,els)=>{if(els.length){const d=ds[els[0].datasetIndex].data[els[0].index];if(d&&d.e)openEmp(d.e.emp)}},
-    plugins:{tooltip:{filter:c=>c.dataset.label!=='เฉลี่ยรวม',callbacks:{title:c=>maskName(c[0].raw.e.emp),label:c=>{const e=c.raw.e;return [` ${e.reg} · ${e.grp}`,` เป้า ${nf(e.tgt)} · เก็บได้ ${nf(e.got)}`,` % ค่างวด ${pc(e.pctAmt)}`]}}}},
+    plugins:{tooltip:{filter:c=>c.dataset.label!=='เฉลี่ยรวม',callbacks:{title:c=>maskName(c[0].raw.e.emp),label:c=>{const e=c.raw.e;return [` ${e.reg} · ${e.grp}`,` เป้า ${nf(e.tgt)} · เก็บได้ ${nf(e.got)}`,` % ค่างวด ${pc(e.pctAmt)}`]}}},refLines:{lines:[refLine('pctAmt')]}},
     scales:{x:{type:'linear',min:0,ticks:{callback:v=>money(v)},title:{display:true,text:'เป้าค่างวดรวม (บาท)'}},y:{ticks:{callback:pctTick},title:{display:true,text:'% ค่างวด'},min:0}}}});
 }
 
@@ -623,10 +716,10 @@ function drawTable(rows){
   if(qFilter!=='all')es=es.filter(e=>e.q===qFilter);
   if(query){const q=query.toLowerCase();es=es.filter(e=>maskName(e.emp).toLowerCase().includes(q)||e.grp.toLowerCase().includes(q))}
   es=es.slice().sort((a,b)=>{let x=a[sortKey],y=b[sortKey];
-    if(sortKey==='tv'){x=x===null?-9:x;y=y===null?-9:y}
+    if(sortKey==='tv'){if(x===null&&y===null)return 0;if(x===null)return 1;if(y===null)return -1}
     return (typeof x==='string'?x.localeCompare(y,'th'):x-y)*sortDir});
   const mlabel=tMetric==='pctAmt'?'% ค่างวด':'% สัญญา',bl=tBasis==='span'?`${sm[0]} → ${sm[sm.length-1]}`:(sm.length>1?`${sm[sm.length-2]} → ${sm[sm.length-1]}`:'');
-  $('tsum').innerHTML=`แนวโน้มวัดจาก <b>${mlabel}</b> ช่วง <b>${bl||'—'}</b> · เปลี่ยนไม่เกิน ±${FLAT*100} จุด = ทรงตัว · เส้นขีดบนแท่ง = ค่าเฉลี่ยรวม (${pc(avg.pctAmt)} / ${pc(avg.pctCnt)})`;
+  $('tsum').innerHTML=`แนวโน้มวัดจาก <b>${mlabel}</b> ช่วง <b>${esc(bl||'—')}</b> · เปลี่ยนไม่เกิน ±${FLAT*100} จุด = ทรงตัว · เส้นขีดบนแท่ง = ค่าเฉลี่ยรวม (${pc(avg.pctAmt)} / ${pc(avg.pctCnt)})`;
   const pages=Math.max(1,Math.ceil(es.length/PAGE));page=Math.min(page,pages-1);
   const sl=es.slice(page*PAGE,page*PAGE+PAGE);
   const bar=(v,a,c)=>`<div class="pbar"><i style="width:${Math.min(100,v*100)}%;background:${c}"></i><b style="left:${Math.min(99,a*100)}%"></b></div>`;
@@ -638,7 +731,7 @@ function drawTable(rows){
     const tb=tv===null?'<span class="tr na">ข้อมูลไม่พอ</span>':`<span class="tr ${e.tc}">${e.tc==='up'?'▲':e.tc==='dn'?'▼':'●'} ${tv>=0?'+':''}${(tv*100).toFixed(1)} จุด</span>`;
     const qb=e.q?`<span class="qb" style="color:${qColor(e.q)};border-color:${qColor(e.q)}55;background:${qColor(e.q)}18">${Q[e.q].n}</span>`:'<span style="color:var(--muted);font-size:11.5px">เป้าน้อยกว่า 50,000</span>';
     return `<tr data-e="${esc(e.emp)}"><td class="l" style="color:var(--muted)">${page*PAGE+i+1}</td>
-    <td class="l"><div class="nm">${esc(maskName(e.emp))}<small>${regSym(e.reg,10)}${esc(e.reg)} · ${esc(e.grp)} · ${e.months} เดือน</small></div></td>
+    <td class="l"><div class="nm">${esc(maskName(e.emp))}${flagOf(e.emp)}<small>${regSym(e.reg,10)}<button class="lk" data-or="${esc(e.reg)}">${esc(e.reg)}</button> · <button class="lk" data-og="${esc(e.grp)}">${esc(e.grp)}</button> · ${e.months} เดือน</small></div></td>
     <td class="l cell"><span class="big">${pc(e.pctAmt)}</span> <small style="display:inline">${nf(e.got)} / ${nf(e.tgt)}</small>${bar(e.pctAmt,avg.pctAmt,e.pctAmt>=avg.pctAmt?css('--good'):css('--bad'))}</td>
     <td class="l cell"><span class="big">${pc(e.pctCnt)}</span> <small style="display:inline">${nf(e.nOk)} / ${nf(e.nC)} สัญญา</small>${bar(e.pctCnt,avg.pctCnt,e.pctCnt>=avg.pctCnt?css('--good'):css('--bad'))}</td>
     <td class="cell"><span class="big">${nf(Math.max(0,e.gap))}</span><small>อีก ${nf(Math.max(0,e.gapCnt))} สัญญา</small></td>
@@ -646,12 +739,12 @@ function drawTable(rows){
   $('pgInfo').textContent=`แสดง ${es.length?page*PAGE+1:0}–${Math.min(es.length,page*PAGE+PAGE)} จาก ${es.length} คน`;
 }
 $('q').oninput=e=>{query=e.target.value.trim();page=0;drawTable(filtered())};
-$('tbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-e]');if(tr)openEmp(tr.dataset.e)});
+$('tbl').addEventListener('click',e=>{if(e.target.closest('[data-og],[data-or]'))return;const tr=e.target.closest('tr[data-e]');if(tr)openEmp(tr.dataset.e)});
 $('prev').onclick=()=>{page=Math.max(0,page-1);drawTable(filtered())};
 $('next').onclick=()=>{page++;drawTable(filtered())};
 
 /* ---------- employee detail ---------- */
-function openEmp(name){
+function showEmp(name){
   const mine=RAW.filter(r=>r.emp===name);if(!mine.length)return;
   const last=mine.slice().sort((a,b)=>monthsAll.indexOf(b.m)-monthsAll.indexOf(a.m))[0];
   const ms=monthsAll.filter(m=>mine.some(r=>r.m===m));
@@ -670,7 +763,9 @@ function openEmp(name){
   if(tot.nOk)notes.push(`<b>ขนาดสัญญา:</b> ยอดเก็บเฉลี่ย ${nf(tkG)} บาท/สัญญาที่เก็บได้ เทียบกับเป้าเฉลี่ย ${nf(tkT)} บาท/สัญญา (ค่าเฉลี่ยรวม ${nf(tkAll)}) — ${tkG<tkT*0.85?'สัญญาที่เก็บได้ยอดเล็กกว่าเป้าเฉลี่ย แปลว่าเก็บสัญญายอดใหญ่ได้น้อย':tkG>tkT*1.15?'สัญญาที่เก็บได้ยอดสูงกว่าเป้าเฉลี่ย เก็บสัญญายอดใหญ่ได้ดี':'ขนาดสัญญาที่เก็บได้ใกล้เคียงกับเป้า'}`);
   if(ms.length>=2){const d1=(lastM.pctAmt-first.pctAmt)*100,d2=(lastM.pctCnt-first.pctCnt)*100;notes.push(`<b>แนวโน้ม ${ms[0]} → ${ms[ms.length-1]}:</b> % ค่างวด <span class="${d1>=0?'up':'dn'}">${d1>=0?'+':''}${d1.toFixed(1)} จุด</span> · % สัญญา <span class="${d2>=0?'up':'dn'}">${d2>=0?'+':''}${d2.toFixed(1)} จุด</span>`)}
   const mrows=ms.map((m,i)=>{const x=me[i],g=grp[i];return `<tr><td class="l">${esc(m)}</td><td>${nf(x.nOk)} / ${nf(x.nC)}</td><td>${pc(x.pctCnt)}</td><td>${nf(x.tgt)}</td><td>${nf(x.got)}</td><td><b>${pc(x.pctAmt)}</b></td><td>${nf(Math.max(0,x.tgt-x.got))}</td><td class="${x.pctAmt>=g.pctAmt?'up':'dn'}">${((x.pctAmt-g.pctAmt)*100>=0?'+':'')+((x.pctAmt-g.pctAmt)*100).toFixed(1)}</td></tr>`}).join('');
-  $('mbox').innerHTML=`<button class="x" id="xx">×</button><h2>${esc(maskName(name))}</h2><div class="sub" style="margin-bottom:12px">${esc(last.reg)} · ${esc(last.grp)} · มีข้อมูล ${ms.length} เดือน ${q?` · <span class="qb" style="color:${qColor(q)};border-color:${qColor(q)}55;background:${qColor(q)}18">${Q[q].n}</span>`:''}</div>
+  EXP={name:'พนักงาน_'+shortName(name),sheets:[['รายเดือน',[['เดือน','สัญญาทั้งหมด','สัญญาที่เก็บได้','% สัญญา','เป้าค่างวด','เก็บได้ค่างวด','% ค่างวด','ขาดเป้า','% ค่างวด กลุ่ม'],...ms.map((m,i)=>[m,me[i].nC,me[i].nOk,me[i].pctCnt,me[i].tgt,me[i].got,me[i].pctAmt,Math.max(0,me[i].tgt-me[i].got),grp[i].pctAmt])],'tnnpmmpmp']]};
+  $('mbox').innerHTML=`<button class="x" id="xx" aria-label="ปิด">×</button>${backBtn()}<h2>${esc(maskName(name))}</h2><div class="sub" style="margin-bottom:12px"><button class="lk" data-or="${esc(last.reg)}">${esc(last.reg)}</button> · <button class="lk" data-og="${esc(last.grp)}">${esc(last.grp)}</button> · มีข้อมูล ${ms.length} เดือน ${q?` · <span class="qb" style="color:${qColor(q)};border-color:${qColor(q)}55;background:${qColor(q)}18">${Q[q].n}</span>`:''}</div>
+   ${modalTools()}
    <div class="kpis"><div class="kpi"><div class="k">เป้ารวม</div><div class="v">${money(tot.tgt)}</div></div><div class="kpi"><div class="k">เก็บได้รวม</div><div class="v">${money(tot.got)}</div></div><div class="kpi"><div class="k">% ค่างวด (มูลค่า)</div><div class="v">${pc(tot.pctAmt)}</div><div class="d">เฉลี่ยรวม ${pc(allT.pctAmt)}</div></div><div class="kpi"><div class="k">% สัญญา (จำนวน)</div><div class="v">${pc(tot.pctCnt)}</div><div class="d">${nf(tot.nOk)} / ${nf(tot.nC)} · เฉลี่ยรวม ${pc(allT.pctCnt)}</div></div></div>
    <div style="margin-bottom:12px">${notes.map(n=>`<div class="note">${n}</div>`).join('')}</div>
    <div class="mgrid">
@@ -682,14 +777,15 @@ function openEmp(name){
    <div class="card"><h3>รายละเอียดรายเดือน</h3><div class="tw" style="max-height:none"><table class="mt"><thead><tr><th class="l">เดือน</th><th>สัญญา เก็บได้/ทั้งหมด</th><th>% สัญญา</th><th>เป้า</th><th>เก็บได้</th><th>% ค่างวด</th><th>ขาดเป้า</th><th>vs กลุ่ม (จุด)</th></tr></thead><tbody>${mrows}</tbody></table></div></div>`;
   closeFS();$('modal').classList.add('show');addExpand($('mbox'));
   const P=pal(),ln=(l,d,c,dash,w)=>({label:l,data:d,borderColor:c,backgroundColor:c,borderWidth:w||2,borderDash:dash||[],tension:.3,pointRadius:dash?2:5,pointBorderColor:css('--surface'),pointBorderWidth:1.5});
-  const lo={interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${pc(c.parsed.y)}`}}},scales:{y:{ticks:{callback:pctTick},beginAtZero:true},x:{grid:{display:false}}}};
-  mk('chEm',{type:'line',data:{labels:ms,datasets:[ln('% ค่างวด',me.map(x=>x.pctAmt),P[0],0,3),ln('% สัญญา',me.map(x=>x.pctCnt),P[1],0,3),ln('เฉลี่ยรวม % ค่างวด',all.map(x=>x.pctAmt),P[0],[5,4]),ln('เฉลี่ยรวม % สัญญา',all.map(x=>x.pctCnt),P[1],[5,4])]},options:lo});
-  mk('chEm3',{type:'line',data:{labels:ms,datasets:[ln(shortName(name),me.map(x=>x.pctAmt),P[0],0,3),ln('เฉลี่ยกลุ่ม',grp.map(x=>x.pctAmt),P[1],[5,4]),ln('เฉลี่ยภาค',reg.map(x=>x.pctAmt),P[2],[5,4]),ln('เฉลี่ยรวม',all.map(x=>x.pctAmt),css('--muted'),[2,4])]},options:lo});
+  const lo=lines=>({interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${pc(c.parsed.y)}`}},refLines:{lines}},scales:{y:{ticks:{callback:pctTick},beginAtZero:true,suggestedMax:Math.max(...lines.map(l=>l.v))*1.05},x:{grid:{display:false}}}});
+  mk('chEm',{type:'line',data:{labels:ms,datasets:[ln('% ค่างวด',me.map(x=>x.pctAmt),P[0],0,3),ln('% สัญญา',me.map(x=>x.pctCnt),P[1],0,3),ln('เฉลี่ยรวม % ค่างวด',all.map(x=>x.pctAmt),P[0],[5,4]),ln('เฉลี่ยรวม % สัญญา',all.map(x=>x.pctCnt),P[1],[5,4])]},options:lo([refLine('pctAmt',P[0]),refLine('pctCnt',P[1])])});
+  mk('chEm3',{type:'line',data:{labels:ms,datasets:[ln(shortName(name),me.map(x=>x.pctAmt),P[0],0,3),ln('เฉลี่ยกลุ่ม',grp.map(x=>x.pctAmt),P[1],[5,4]),ln('เฉลี่ยภาค',reg.map(x=>x.pctAmt),P[2],[5,4]),ln('เฉลี่ยรวม',all.map(x=>x.pctAmt),css('--muted'),[2,4])]},options:lo([refLine('pctAmt')])});
   const bar2=(id,a,b,la,lb,fmt)=>mk(id,{type:'bar',data:{labels:ms,datasets:[{label:la,data:a,backgroundColor:css('--muted')+'88',borderRadius:{topLeft:4,topRight:4},borderSkipped:false,maxBarThickness:28},{label:lb,data:b,backgroundColor:P[2],borderRadius:{topLeft:4,topRight:4},borderSkipped:false,maxBarThickness:28}]},options:{plugins:{legend:{display:true,labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${nf(c.parsed.y)} ${fmt}`}}},scales:{y:{ticks:{callback:v=>fmt==='บาท'?money(v):nf(v)},beginAtZero:true},x:{grid:{display:false}}}}});
   bar2('chEm2',me.map(x=>x.tgt),me.map(x=>x.got),'เป้า','เก็บได้','บาท');
   bar2('chEm4',me.map(x=>x.nC),me.map(x=>x.nOk),'สัญญาทั้งหมด','เก็บได้','สัญญา');
 }
-function closeModal(){$('modal').classList.remove('show');['chEm','chEm2','chEm3','chEm4'].forEach(k=>{if(charts[k]){charts[k].destroy();delete charts[k]}})}
+function killModalCharts(){for(const k in charts){if(/^chEm|^chMd/.test(k)){charts[k].destroy();delete charts[k];delete CFG[k]}}}
+function closeModal(){if(!$('modal').classList.contains('show'))return;$('modal').classList.remove('show');killModalCharts();MST.length=0;MCUR=null;EXP=null}
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.id==='xx')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
@@ -707,7 +803,13 @@ function readFile(f){
   const rd=new FileReader();
   rd.onload=ev=>{
     try{
-      const wb=XLSX.read(ev.target.result,{type:'array'});
+      // CSV: decode text ourselves — SheetJS treats BOM-less UTF-8 as Latin-1 (Thai turns to mojibake); fall back to TIS-620 (windows-874)
+      let wb;
+      if(/\.csv$/i.test(f.name)){
+        const buf=new Uint8Array(ev.target.result);let txt=new TextDecoder('utf-8').decode(buf);
+        if(txt.includes('\uFFFD')){try{txt=new TextDecoder('windows-874').decode(buf)}catch(e){}}
+        wb=XLSX.read(txt.replace(/^\uFEFF/,''),{type:'string',raw:true});
+      }else wb=XLSX.read(ev.target.result,{type:'array'});
       const ws=wb.Sheets[wb.SheetNames[0]];
       const aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
       const hdr=aoa[0].map(h=>String(h).replace(/\s+/g,''));
@@ -716,18 +818,18 @@ function readFile(f){
       if(ix.some(i=>i<0)) ix=[0,1,2,3,4,5,7,8]; // fall back to original column order
       const rows=[];
       for(let i=1;i<aoa.length;i++){const r=aoa[i];if(!r||!r[ix[0]]||!r[ix[1]])continue;
-        const v=ix.map(j=>r[j]);if(isNaN(+v[4])||isNaN(+v[6]))continue;rows.push(v)}
+        const v=ix.map(j=>r[j]);if(isNaN(num(v[4]))||isNaN(num(v[6])))continue;v[0]=normMonth(v[0]);rows.push(v)}
       if(!rows.length)throw new Error('ไม่พบข้อมูลที่อ่านได้ ตรวจสอบหัวคอลัมน์');
       const mode=document.querySelector('input[name=mode]:checked').value;
       let final=rows;
       if(mode==='merge'){
-        const map=new Map();RAW.forEach(r=>map.set(r.m+'|'+r.emp,[r.m,r.emp,r.reg,r.grp,r.nC,r.nOk,r.tgt,r.got]));
-        rows.forEach(r=>map.set(String(r[0]).trim()+'|'+String(r[1]).trim(),r));
-        final=[...map.values()];
+        // months present in the new file replace that whole month (avoids double counting when an employee moves group)
+        const newM=new Set(rows.map(r=>r[0]));
+        final=RAW.filter(r=>!newM.has(r.m)).map(r=>[r.m,r.emp,r.reg,r.grp,r.nC,r.nOk,r.tgt,r.got]).concat(rows);
       }
       loadRows(final);
-      try{localStorage.setItem('dash_data',JSON.stringify(final))}catch(e){}
-      msg(`โหลดสำเร็จ: ${rows.length} แถวจาก ${f.name} → รวมทั้งหมด ${RAW.length} แถว`,'ok');
+      let saved=true;try{localStorage.setItem('dash_data',JSON.stringify(final))}catch(e){saved=false}
+      msg(`โหลดสำเร็จ: ${rows.length} แถวจาก ${f.name} → รวมทั้งหมด ${RAW.length} แถว`+(saved?'':' · ⚠ เบราว์เซอร์เก็บข้อมูลไม่ได้ (พื้นที่เต็ม) — เปิดหน้าใหม่จะกลับเป็นข้อมูลเดิม'),saved?'ok':'err');
       render();
     }catch(err){msg('อ่านไฟล์ไม่ได้: '+err.message,'err')}
   };
@@ -764,6 +866,276 @@ $('fsV').onclick=()=>{if(!fsId)return;const id=fsId;VALS[id]=!isOn(id);fsState.d
 $('fs').addEventListener('click',e=>{if(e.target.id==='fs')closeFS()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsState){closeFS();e.stopImmediatePropagation()}},true);
 addExpand(document.body);
+
+/* ---------- thresholds (เกณฑ์) ---------- */
+const AL={m:'pctAmt',thr:{pctAmt:.40,pctCnt:.75},n:2,view:'emp',sev:'alert'};
+try{const o=JSON.parse(localStorage.getItem('dash_alert')||'null');
+  if(o){if(o.thr)for(const k of ['pctAmt','pctCnt'])if(o.thr[k]>0&&o.thr[k]<=1)AL.thr[k]=o.thr[k];
+    if(['pctAmt','pctCnt'].includes(o.m))AL.m=o.m;if(o.n>=1&&o.n<=12)AL.n=o.n|0;if(['emp','grp'].includes(o.view))AL.view=o.view}}catch(e){}
+const saveAL=()=>{try{localStorage.setItem('dash_alert',JSON.stringify({m:AL.m,thr:AL.thr,n:AL.n,view:AL.view}))}catch(e){}};
+const MLAB={pctAmt:'% ค่างวด',pctCnt:'% สัญญา'};
+const selMonths=()=>monthsAll.filter(m=>F.months.has(m));
+function refLine(m,color){const v=AL.thr[m];return {v,color:color||css('--bad'),label:`เกณฑ์ ${MLAB[m]} ${pc(v,0)}`}}
+// dashed reference line(s) across the plot area; axis defaults to the value axis
+Chart.register({id:'refLines',afterDatasetsDraw(chart,args,o){
+  if(!o||!o.lines||!o.lines.length)return;
+  const {ctx,chartArea:a}=chart,horiz=chart.options.indexAxis==='y';
+  ctx.save();ctx.font="600 11px 'Noto Sans Thai',sans-serif";ctx.lineJoin='round';
+  for(const l of o.lines){
+    const ax=l.axis||(horiz?'x':'y'),sc=chart.scales[ax];if(!sc||l.v==null)continue;
+    const p=sc.getPixelForValue(l.v);
+    if(ax==='x'?(p<a.left-1||p>a.right+1):(p<a.top-1||p>a.bottom+1))continue;
+    ctx.setLineDash([6,4]);ctx.lineWidth=1.5;ctx.strokeStyle=l.color;ctx.beginPath();
+    if(ax==='x'){ctx.moveTo(p,a.top);ctx.lineTo(p,a.bottom)}else{ctx.moveTo(a.left,p);ctx.lineTo(a.right,p)}
+    ctx.stroke();
+    if(l.label){ctx.setLineDash([]);ctx.lineWidth=3;ctx.strokeStyle=css('--surface');ctx.fillStyle=l.color;ctx.textAlign='right';
+      if(ax==='x'){ctx.textBaseline='top';ctx.strokeText(l.label,p-4,a.top+2);ctx.fillText(l.label,p-4,a.top+2)}
+      else{ctx.textBaseline='bottom';ctx.strokeText(l.label,a.right-4,p-3);ctx.fillText(l.label,a.right-4,p-3)}}
+  }
+  ctx.restore();
+}});
+
+/* ---------- alerts ---------- */
+// one record per employee/group that is below the threshold in the latest selected month;
+// streak = consecutive selected months below threshold ending at that month (a month without data breaks it)
+function alertRows(rows,sm,level){
+  const m=AL.m,thr=AL.thr[m],last=sm[sm.length-1];if(!last)return [];
+  const minT=level==='grp'?100000:50000,out=[];
+  for(const [k,rs] of groupBy(rows,level==='grp'?r=>r.grp:r=>r.emp)){
+    if(agg(rs).tgt<minT)continue;
+    const byM=new Map([...groupBy(rs,r=>r.m)].map(([mm,v])=>[mm,agg(v)]));
+    const cur=byM.get(last);if(!cur||(m==='pctAmt'?!cur.tgt:!cur.nC))continue;
+    const seq=sm.map(mm=>{const x=byM.get(mm);if(!x||(m==='pctAmt'?!x.tgt:!x.nC))return '';return x[m]<thr?'b':'g'});
+    let streak=0;for(let i=sm.length-1;i>=0&&seq[i]==='b';i--)streak++;
+    if(!streak)continue;
+    const lr=rs.find(r=>r.m===last);
+    const need=m==='pctAmt'?Math.max(0,thr*cur.tgt-cur.got):Math.max(0,Math.ceil(thr*cur.nC-cur.nOk-1e-9));
+    out.push({k,level,reg:lr.reg,grp:lr.grp,cur,val:cur[m],gap:thr-cur[m],streak,seq,need,sev:streak>=AL.n?'alert':'watch',
+      n:level==='grp'?new Set(rs.filter(r=>r.m===last).map(r=>r.emp)).size:0});
+  }
+  return out.sort((a,b)=>(a.sev===b.sev?0:a.sev==='alert'?-1:1)||b.streak-a.streak||b.gap-a.gap);
+}
+let ALF=new Map(),ALL={E:[],G:[]};
+function flagOf(emp){const a=ALF.get(emp);return a?`<span class="flag" title="ต่ำกว่าเกณฑ์ ${MLAB[AL.m]} ${a.streak} เดือนติดกัน">⚠ ${a.streak} ด.</span>`:''}
+const dots=(seq,sm)=>`<span class="dots">${seq.map((x,i)=>`<i class="${x}" title="${esc(sm[i])}: ${x==='b'?'ต่ำกว่าเกณฑ์':x==='g'?'ผ่านเกณฑ์':'ไม่มีข้อมูล'}"></i>`).join('')}</span>`;
+const thrBar=(v,thr)=>`<div class="pbar"><i style="width:${Math.min(100,v*100)}%;background:${v>=thr?css('--good'):css('--bad')}"></i><b style="left:${Math.min(99,thr*100)}%"></b></div>`;
+const needFmt=v=>AL.m==='pctAmt'?nf(v)+' บาท':nf(v)+' สัญญา';
+
+function drawAlerts(rows,sm){
+  const E=alertRows(rows,sm,'emp'),G=alertRows(rows,sm,'grp');
+  const byG=groupBy(E.filter(a=>a.sev==='alert'),a=>a.grp);G.forEach(g=>g.nAl=(byG.get(g.k)||[]).length);
+  ALF=new Map(E.filter(a=>a.sev==='alert').map(a=>[a.k,a]));ALL={E,G};
+  seg('segAM',AL.m);seg('segAV',AL.view);
+  if(document.activeElement!==$('thrIn'))$('thrIn').value=Math.round(AL.thr[AL.m]*100);
+  const maxN=Math.max(6,sm.length);
+  $('thrN').innerHTML=Array.from({length:maxN},(_,i)=>`<option value="${i+1}" ${AL.n===i+1?'selected':''}>${i+1}</option>`).join('');
+  const last=sm[sm.length-1]||'';
+  $('alTitle').textContent=last?`— ${MLAB[AL.m]} ต่ำกว่า ${pc(AL.thr[AL.m],0)} · ประเมิน ณ ${last}`:'';
+  const c=(arr,sv)=>arr.filter(a=>sv==='all'||a.sev===sv).length;
+  const tiles=[['alert','bad',`แจ้งเตือน (ต่ำกว่าเกณฑ์ ≥ ${AL.n} เดือนติด)`],['watch','warn','เฝ้าระวัง (เพิ่งต่ำกว่าเกณฑ์)'],['all','info','ต่ำกว่าเกณฑ์ทั้งหมด']];
+  $('alKpis').innerHTML=tiles.map(([k,cl,t])=>`<div class="al-kpi ${cl} ${AL.sev===k?'on':''}" data-sev="${k}" role="button" tabindex="0"><div class="k">${t}</div><div class="v">${c(E,k)} <small style="font-size:13px;font-weight:500">คน</small> · ${c(G,k)} <small style="font-size:13px;font-weight:500">กลุ่ม</small></div></div>`).join('')
+    +`<div class="al-kpi" style="cursor:default"><div class="k">ต้องเก็บเพิ่มให้ถึงเกณฑ์ (${esc(last)}, รวมทุกคนที่ต่ำกว่า)</div><div class="v">${AL.m==='pctAmt'?money(E.reduce((s,a)=>s+a.need,0))+' <small style="font-size:13px;font-weight:500">บาท</small>':nf(E.reduce((s,a)=>s+a.need,0))+' <small style="font-size:13px;font-weight:500">สัญญา</small>'}</div></div>`;
+  $('alSum').innerHTML=`ช่องสีเรียงตามเดือนที่เลือก: <span class="dots"><i class="b"></i></span> ต่ำกว่าเกณฑ์ <span class="dots"><i class="g"></i></span> ผ่าน <span class="dots"><i></i></span> ไม่มีข้อมูล · นับเฉพาะพนักงานเป้ารวม ≥ 50,000 บาท / กลุ่ม ≥ 100,000 บาท ที่มีข้อมูลเดือนล่าสุด · คลิกแถวเพื่อเจาะลึก`;
+  const list=(AL.view==='grp'?G:E).filter(a=>AL.sev==='all'||a.sev===AL.sev),thr=AL.thr[AL.m];
+  const sevPill=a=>a.sev==='alert'?`<span class="sev bad">แจ้งเตือน</span>`:`<span class="sev warn">เฝ้าระวัง</span>`;
+  const head=`<thead><tr><th class="l">#</th><th class="l">${AL.view==='grp'?'กลุ่ม':'พนักงาน'}</th><th class="l">${MLAB[AL.m]} ${esc(last)}</th><th>ห่างเกณฑ์</th><th class="l">ต่ำกว่าเกณฑ์ติดกัน</th><th>ต้องเก็บเพิ่มให้ถึงเกณฑ์</th>${AL.view==='grp'?'<th>พนักงานแจ้งเตือน</th>':'<th>เก็บได้ / เป้า (เดือนล่าสุด)</th>'}</tr></thead>`;
+  const body=list.map((a,i)=>`<tr ${a.level==='grp'?`data-og="${esc(a.k)}"`:`data-e="${esc(a.k)}"`}><td class="l" style="color:var(--muted)">${i+1}</td>
+    <td class="l">${a.level==='grp'?`<div class="nm">${esc(a.k)}<small>${regSym(a.reg,10)}${esc(a.reg)}</small></div>`:`<div class="nm">${esc(maskName(a.k))}<small>${regSym(a.reg,10)}<button class="lk" data-or="${esc(a.reg)}">${esc(a.reg)}</button> · <button class="lk" data-og="${esc(a.grp)}">${esc(a.grp)}</button></small></div>`}</td>
+    <td class="l cell" style="min-width:130px"><span class="big">${pc(a.val)}</span>${thrBar(a.val,thr)}</td>
+    <td class="dn"><b>−${(a.gap*100).toFixed(1)}</b> จุด</td>
+    <td class="l">${dots(a.seq,sm)} <b>${a.streak}</b> เดือน ${sevPill(a)}</td>
+    <td>${needFmt(a.need)}</td>
+    <td>${a.level==='grp'?`${a.nAl||0} / ${a.n} คน`:`<small style="color:var(--muted)">${nf(a.cur.got)} / ${nf(a.cur.tgt)}</small>`}</td></tr>`).join('');
+  $('alTbl').innerHTML=head+`<tbody>${body||`<tr><td colspan="7" class="empty">ไม่มี${AL.view==='grp'?'กลุ่ม':'พนักงาน'}ในสถานะนี้ 🎉</td></tr>`}</tbody>`;
+}
+const redrawAlerts=()=>drawAlerts(filtered(),selMonths());
+$('segAM').onclick=e=>{const b=e.target.closest('button');if(!b)return;AL.m=b.dataset.v;saveAL();render()};
+$('segAV').onclick=e=>{const b=e.target.closest('button');if(!b)return;AL.view=b.dataset.v;saveAL();redrawAlerts()};
+$('thrIn').onchange=e=>{let v=Math.round(+e.target.value);if(!isFinite(v)||v<1)v=1;if(v>100)v=100;AL.thr[AL.m]=v/100;saveAL();render()};
+$('thrN').onchange=e=>{AL.n=+e.target.value||1;saveAL();render()};
+const pickSev=e=>{const t=e.target.closest('.al-kpi[data-sev]');if(!t)return;AL.sev=t.dataset.sev;redrawAlerts()};
+$('alKpis').addEventListener('click',pickSev);
+$('alKpis').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickSev(e)}});
+$('alTbl').addEventListener('click',e=>{if(e.target.closest('[data-og],[data-or]'))return;const tr=e.target.closest('tr[data-e]');if(tr)openEmp(tr.dataset.e)});
+
+/* ---------- drill-down navigation (modal stack) ---------- */
+const MST=[];let MCUR=null,EXP=null;
+function nav(t,k){if($('modal').classList.contains('show')&&MCUR)MST.push(MCUR);MCUR={t,k};show(MCUR)}
+function show(c){killModalCharts();(c.t==='emp'?showEmp:c.t==='grp'?showGroup:showRegion)(c.k);$('mbox').scrollTop=0}
+const openEmp=k=>nav('emp',k),openGroup=k=>nav('grp',k),openRegion=k=>nav('reg',k);
+function backBtn(){if(!MST.length)return '';const p=MST[MST.length-1];return `<button class="mback" id="mback">‹ กลับไป ${esc(p.t==='emp'?shortName(p.k):p.k)}</button>`}
+function modalTools(extra){return `<div class="mtools">${extra||''}<button class="btn ghost" data-mx="xlsx">⬇ Excel</button><button class="btn ghost" data-mx="print">🖨 พิมพ์</button></div>`}
+document.addEventListener('click',e=>{const l=e.target.closest('[data-og],[data-or]');if(!l)return;e.preventDefault();if(l.dataset.og!==undefined)openGroup(l.dataset.og);else openRegion(l.dataset.or)});
+$('mbox').addEventListener('click',e=>{
+  if(e.target.id==='mback'){MCUR=MST.pop();show(MCUR);return}
+  const x=e.target.closest('[data-mx]');if(x){if(x.dataset.mx==='xlsx'&&EXP)exportBook(EXP.name,EXP.sheets);else if(x.dataset.mx==='print')doPrint();return}
+  const f=e.target.closest('[data-mf]');if(f){if(f.dataset.mf==='grp'){F.group=f.dataset.k;F.regions=new Set([f.dataset.r])}else{F.regions=new Set([f.dataset.k]);F.group='all'}page=0;closeModal();render();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(e.target.closest('[data-og],[data-or]'))return;
+  const tr=e.target.closest('tr[data-e]');if(tr)openEmp(tr.dataset.e);
+});
+Object.assign(FMT,{chMdT:v=>pc(v),chMdA:v=>v.toFixed(2)});
+const kpiH=(k,v,d)=>`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div>${d?`<div class="d">${d}</div>`:''}</div>`;
+const dPt=(a,b)=>{const d=(a-b)*100;return `<span class="${d>=0?'up':'dn'}">${d>=0?'+':''}${d.toFixed(1)} จุด</span>`};
+const MH=['สัญญาทั้งหมด','สัญญาที่เก็บได้','% สัญญา','เป้าค่างวด','เก็บได้ค่างวด','% ค่างวด','ขาดเป้า'],MF='nnpmmpm';
+const MV=a=>[a.nC,a.nOk,a.pctCnt,a.tgt,a.got,a.pctAmt,Math.max(0,a.tgt-a.got)];
+function byMonth(rs){const o={};for(const [m,v] of groupBy(rs,r=>r.m))o[m]=agg(v);return o}
+
+// line: entity vs comparison lines (+ threshold) · bar: target vs collected per month (ล้านบาท)
+function drillCharts(ms,lines,mon){
+  const P=pal(),ln=(l,d,c,dash,w)=>({label:l,data:d,borderColor:c,backgroundColor:c,borderWidth:w||2,borderDash:dash||[],tension:.3,pointRadius:dash?2:5,pointBorderColor:css('--surface'),pointBorderWidth:1.5,spanGaps:true});
+  mk('chMdT',{type:'line',data:{labels:ms,datasets:lines.map((l,i)=>ln(l[0],l[1],i?[P[1],P[2],css('--muted')][i-1]:P[0],i?[5,4]:0,i?2:3))},
+    options:{interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${pc(c.parsed.y)}`}},refLines:{lines:[refLine('pctAmt')]}},
+      scales:{y:{ticks:{callback:pctTick},beginAtZero:true,suggestedMax:AL.thr.pctAmt*1.05},x:{grid:{display:false}}}}});
+  mk('chMdA',{type:'bar',data:{labels:ms,datasets:[
+    {label:'เป้า',data:mon.map(x=>x.tgt/1e6),backgroundColor:css('--muted')+'88',borderRadius:{topLeft:4,topRight:4},borderSkipped:false,maxBarThickness:30},
+    {label:'เก็บได้',data:mon.map(x=>x.got/1e6),backgroundColor:P[2],borderRadius:{topLeft:4,topRight:4},borderSkipped:false,maxBarThickness:30}]},
+    options:{plugins:{legend:{display:true,labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(2)} ล้านบาท`}}},scales:{y:{ticks:{callback:v=>v+' ล.'},beginAtZero:true},x:{grid:{display:false}}}}});
+}
+const chartsBlock=(t1)=>`<div class="mgrid">
+  <div class="card"><h3>${t1}</h3><div class="hint">เส้นทึบ = หน่วยนี้ · เส้นประ = ค่าเปรียบเทียบ · เส้นประแดง = เกณฑ์</div><div class="cv" style="height:260px"><canvas id="chMdT"></canvas></div></div>
+  <div class="card"><h3>เป้า vs เก็บได้รายเดือน (ล้านบาท)</h3><div class="hint">ตามเดือนที่เลือกในตัวกรอง</div><div class="cv" style="height:260px"><canvas id="chMdA"></canvas></div></div></div>`;
+function openShell(html){closeFS();$('mbox').innerHTML=html;$('modal').classList.add('show');addExpand($('mbox'))}
+
+function showGroup(g){
+  const sm=selMonths(),inM=r=>F.months.has(r.m),rs=RAW.filter(r=>r.grp===g&&inM(r));
+  if(!rs.length){openShell(`<button class="x" id="xx" aria-label="ปิด">×</button>${backBtn()}<h2>${esc(g)}</h2><div class="empty">ไม่มีข้อมูลกลุ่มนี้ในเดือนที่เลือก</div>`);EXP=null;return}
+  const reg=rs.reduce((b,r)=>monthsAll.indexOf(r.m)>=monthsAll.indexOf(b.m)?r:b).reg;
+  const regRows=RAW.filter(r=>r.reg===reg&&inM(r)),allRows=RAW.filter(inM);
+  const ms=sm.filter(m=>rs.some(r=>r.m===m));
+  const gm=byMonth(rs),rm=byMonth(regRows),am=byMonth(allRows);
+  const tot=agg(rs),rT=agg(regRows),aT=agg(allRows);
+  const peers=[...groupBy(regRows,r=>r.grp)].map(([k,v])=>({k,...agg(v)})).sort((a,b)=>b.pctAmt-a.pctAmt);
+  const rank=peers.findIndex(p=>p.k===g)+1;
+  const es=empStats(rs).map(e=>(e.q=e.tgt>=50000?quad(e,aT):null,e.tv=trendVal(e,ms),e.tc=tClass(e.tv),e)).sort((a,b)=>b.tgt-a.tgt);
+  const al=alertRows(rs,sm,'emp'),nA=al.filter(a=>a.sev==='alert').length,alM=new Map(al.map(a=>[a.k,a]));
+  const thr=AL.thr.pctAmt;
+  const notes=[`<b>เทียบภาค:</b> % ค่างวด ${pc(tot.pctAmt)} ${dPt(tot.pctAmt,rT.pctAmt)} จาก ${esc(reg)} (${pc(rT.pctAmt)}) · อันดับ <b>${rank}</b> จาก ${peers.length} กลุ่มในภาค`,
+    `<b>เกณฑ์ ${MLAB[AL.m]} ${pc(AL.thr[AL.m],0)}:</b> พนักงานแจ้งเตือน <b>${nA}</b> คน · เฝ้าระวัง ${al.length-nA} คน จาก ${es.length} คน (ประเมิน ณ ${esc(sm[sm.length-1])})`];
+  if(ms.length>=2)notes.push(`<b>แนวโน้ม ${esc(ms[0])} → ${esc(ms[ms.length-1])}:</b> % ค่างวด ${dPt(gm[ms[ms.length-1]].pctAmt,gm[ms[0]].pctAmt)} · % สัญญา ${dPt(gm[ms[ms.length-1]].pctCnt,gm[ms[0]].pctCnt)}`);
+  const big=es.filter(e=>e.tgt>=50000).sort((a,b)=>b.pctAmt-a.pctAmt);
+  if(big.length>=2)notes.push(`<b>ในกลุ่ม:</b> สูงสุด ${esc(shortName(big[0].emp))} ${pc(big[0].pctAmt)} · ต่ำสุด ${esc(shortName(big[big.length-1].emp))} ${pc(big[big.length-1].pctAmt)}`);
+  const rowsH=es.map((e,i)=>{const a=alM.get(e.emp);return `<tr data-e="${esc(e.emp)}"><td class="l" style="color:var(--muted)">${i+1}</td>
+    <td class="l"><div class="nm">${esc(maskName(e.emp))}${a&&a.sev==='alert'?`<span class="flag">⚠ ${a.streak} ด.</span>`:''}<small>${e.months} เดือน</small></div></td>
+    <td class="l cell" style="min-width:120px"><span class="big">${pc(e.pctAmt)}</span>${thrBar(e.pctAmt,thr)}</td>
+    <td class="l cell" style="min-width:120px"><span class="big">${pc(e.pctCnt)}</span>${thrBar(e.pctCnt,AL.thr.pctCnt)}</td>
+    <td>${nf(e.got)} / ${nf(e.tgt)}</td><td>${nf(Math.max(0,e.tgt-e.got))}</td>
+    <td>${spark(e,ms,e.tc==='up'?css('--good'):e.tc==='dn'?css('--bad'):css('--text2'))}</td>
+    <td class="l">${e.q?`<span class="qb" style="color:${qColor(e.q)};border-color:${qColor(e.q)}55;background:${qColor(e.q)}18">${Q[e.q].n}</span>`:'<span style="color:var(--muted);font-size:11.5px">เป้าน้อยกว่า 50,000</span>'}</td></tr>`}).join('');
+  openShell(`<button class="x" id="xx" aria-label="ปิด">×</button>${backBtn()}<h2>กลุ่ม ${esc(g)}</h2>
+   <div class="sub" style="margin-bottom:12px"><button class="lk" data-or="${esc(reg)}">${regSym(reg,11)}${esc(reg)}</button> · ${es.length} พนักงาน · เดือน ${esc(sm[0])} – ${esc(sm[sm.length-1])} (ตามตัวกรอง)</div>
+   ${modalTools(`<button class="btn ghost" data-mf="grp" data-k="${esc(g)}" data-r="${esc(reg)}">⛃ กรองแดชบอร์ดตามกลุ่มนี้</button>`)}
+   <div class="kpis">${kpiH('เป้ารวม',money(tot.tgt),'บาท')}${kpiH('เก็บได้รวม',money(tot.got),'ขาดเป้า '+money(Math.max(0,tot.tgt-tot.got)))}${kpiH('% ค่างวด',pc(tot.pctAmt),'ภาค '+pc(rT.pctAmt)+' · รวม '+pc(aT.pctAmt))}${kpiH('% สัญญา',pc(tot.pctCnt),`${nf(tot.nOk)} / ${nf(tot.nC)} · ภาค ${pc(rT.pctCnt)}`)}${kpiH('อันดับในภาค',`${rank} / ${peers.length}`,'เรียงตาม % ค่างวด')}</div>
+   <div style="margin-bottom:12px">${notes.map(n=>`<div class="note">${n}</div>`).join('')}</div>
+   ${chartsBlock('% ค่างวด: กลุ่ม vs ภาค vs รวม')}
+   <div class="card"><h3>พนักงานในกลุ่ม <span style="color:var(--muted);font-weight:400;font-size:12.5px">— คลิกแถวเพื่อดูรายคน · ขีดบนแถบ = เกณฑ์</span></h3><div class="tw" style="max-height:none"><table><thead><tr><th class="l">#</th><th class="l">พนักงาน</th><th class="l">% ค่างวด</th><th class="l">% สัญญา</th><th>เก็บได้ / เป้า</th><th>ขาดเป้า</th><th>แนวโน้ม</th><th class="l">กลุ่มผลงาน</th></tr></thead><tbody>${rowsH}</tbody></table></div></div>`);
+  drillCharts(ms,[[`กลุ่ม ${g}`,ms.map(m=>gm[m].pctAmt)],[`เฉลี่ย${reg}`,ms.map(m=>rm[m]?rm[m].pctAmt:null)],['เฉลี่ยรวม',ms.map(m=>am[m]?am[m].pctAmt:null)]],ms.map(m=>gm[m]));
+  EXP={name:'กลุ่ม_'+g,sheets:[
+    ['รายเดือน',[['เดือน',...MH,'% ค่างวด ภาค'],...ms.map(m=>[m,...MV(gm[m]),rm[m]?rm[m].pctAmt:''])],'t'+MF+'p'],
+    ['พนักงาน',[['พนักงาน','จำนวนเดือน',...MH,'กลุ่มผลงาน','สถานะเกณฑ์','ต่ำกว่าเกณฑ์ติดกัน (เดือน)'],...es.map(e=>{const a=alM.get(e.emp);return [maskName(e.emp),e.months,...MV(e),e.q?Q[e.q].n:'',a?(a.sev==='alert'?'แจ้งเตือน':'เฝ้าระวัง'):'',a?a.streak:0]})],'tn'+MF+'ttn']]};
+}
+
+function showRegion(r){
+  const sm=selMonths(),inM=x=>F.months.has(x.m),rs=RAW.filter(x=>x.reg===r&&inM(x)),allRows=RAW.filter(inM);
+  if(!rs.length){openShell(`<button class="x" id="xx" aria-label="ปิด">×</button>${backBtn()}<h2>${esc(r)}</h2><div class="empty">ไม่มีข้อมูลภาคนี้ในเดือนที่เลือก</div>`);EXP=null;return}
+  const ms=sm.filter(m=>rs.some(x=>x.m===m)),rm=byMonth(rs),am=byMonth(allRows),tot=agg(rs),aT=agg(allRows);
+  const regs=[...groupBy(allRows,x=>x.reg)].map(([k,v])=>({k,...agg(v)})).sort((a,b)=>b.pctAmt-a.pctAmt),rank=regs.findIndex(x=>x.k===r)+1;
+  const alE=alertRows(rs,sm,'emp'),alG=alertRows(rs,sm,'grp'),alGM=new Map(alG.map(a=>[a.k,a]));
+  const aByG=groupBy(alE.filter(a=>a.sev==='alert'),a=>a.grp);
+  const gs=[...groupBy(rs,x=>x.grp)].map(([g,v])=>({g,v,...agg(v),n:new Set(v.map(x=>x.emp)).size,byM:byMonth(v)})).sort((a,b)=>b.pctAmt-a.pctAmt);
+  const nEmp=new Set(rs.map(x=>x.emp)).size,thr=AL.thr.pctAmt;
+  const notes=[`<b>เทียบภาพรวม:</b> % ค่างวด ${pc(tot.pctAmt)} ${dPt(tot.pctAmt,aT.pctAmt)} · อันดับ <b>${rank}</b> จาก ${regs.length} ภาค`,
+    `<b>เกณฑ์ ${MLAB[AL.m]} ${pc(AL.thr[AL.m],0)}:</b> พนักงานแจ้งเตือน <b>${alE.filter(a=>a.sev==='alert').length}</b> คน · กลุ่มแจ้งเตือน <b>${alG.filter(a=>a.sev==='alert').length}</b> กลุ่ม (ประเมิน ณ ${esc(sm[sm.length-1])})`];
+  if(ms.length>=2)notes.push(`<b>แนวโน้ม ${esc(ms[0])} → ${esc(ms[ms.length-1])}:</b> % ค่างวด ${dPt(rm[ms[ms.length-1]].pctAmt,rm[ms[0]].pctAmt)} · % สัญญา ${dPt(rm[ms[ms.length-1]].pctCnt,rm[ms[0]].pctCnt)}`);
+  const big=gs.filter(x=>x.tgt>=100000);
+  if(big.length>=2)notes.push(`<b>กลุ่ม:</b> สูงสุด <button class="lk" data-og="${esc(big[0].g)}">${esc(big[0].g)}</button> ${pc(big[0].pctAmt)} · ต่ำสุด <button class="lk" data-og="${esc(big[big.length-1].g)}">${esc(big[big.length-1].g)}</button> ${pc(big[big.length-1].pctAmt)}`);
+  const rowsH=gs.map((x,i)=>{const a=alGM.get(x.g);return `<tr data-og="${esc(x.g)}"><td class="l" style="color:var(--muted)">${i+1}</td>
+    <td class="l"><div class="nm">${esc(x.g)}${a&&a.sev==='alert'?`<span class="flag">⚠ ${a.streak} ด.</span>`:''}</div></td><td>${x.n}</td>
+    <td class="l cell" style="min-width:120px"><span class="big">${pc(x.pctAmt)}</span>${thrBar(x.pctAmt,thr)}</td>
+    <td class="l cell" style="min-width:120px"><span class="big">${pc(x.pctCnt)}</span>${thrBar(x.pctCnt,AL.thr.pctCnt)}</td>
+    <td>${nf(x.got)} / ${nf(x.tgt)}</td><td>${nf(Math.max(0,x.tgt-x.got))}</td>
+    <td>${spark(x,ms,css('--text2'))}</td><td>${(aByG.get(x.g)||[]).length}</td></tr>`}).join('');
+  openShell(`<button class="x" id="xx" aria-label="ปิด">×</button>${backBtn()}<h2>${regSym(r,16)}${esc(r)}</h2>
+   <div class="sub" style="margin-bottom:12px">${gs.length} กลุ่ม · ${nEmp} พนักงาน · เดือน ${esc(sm[0])} – ${esc(sm[sm.length-1])} (ตามตัวกรอง)</div>
+   ${modalTools(`<button class="btn ghost" data-mf="reg" data-k="${esc(r)}">⛃ กรองแดชบอร์ดตามภาคนี้</button>`)}
+   <div class="kpis">${kpiH('เป้ารวม',money(tot.tgt),'บาท')}${kpiH('เก็บได้รวม',money(tot.got),'ขาดเป้า '+money(Math.max(0,tot.tgt-tot.got)))}${kpiH('% ค่างวด',pc(tot.pctAmt),'รวมทุกภาค '+pc(aT.pctAmt))}${kpiH('% สัญญา',pc(tot.pctCnt),`${nf(tot.nOk)} / ${nf(tot.nC)} · รวม ${pc(aT.pctCnt)}`)}${kpiH('อันดับ',`${rank} / ${regs.length}`,'เรียงตาม % ค่างวด')}</div>
+   <div style="margin-bottom:12px">${notes.map(n=>`<div class="note">${n}</div>`).join('')}</div>
+   ${chartsBlock('% ค่างวด: ภาค vs รวม')}
+   <div class="card"><h3>กลุ่มในภาค <span style="color:var(--muted);font-weight:400;font-size:12.5px">— คลิกแถวเพื่อเจาะลึกกลุ่ม · ขีดบนแถบ = เกณฑ์ · แนวโน้มตาม${tMetric==='pctAmt'?'% ค่างวด':'% สัญญา'}</span></h3><div class="tw" style="max-height:none"><table><thead><tr><th class="l">#</th><th class="l">กลุ่ม</th><th>พนักงาน</th><th class="l">% ค่างวด</th><th class="l">% สัญญา</th><th>เก็บได้ / เป้า</th><th>ขาดเป้า</th><th>แนวโน้ม</th><th>พนักงานแจ้งเตือน</th></tr></thead><tbody>${rowsH}</tbody></table></div></div>`);
+  drillCharts(ms,[[r,ms.map(m=>rm[m].pctAmt)],['เฉลี่ยรวม',ms.map(m=>am[m]?am[m].pctAmt:null)]],ms.map(m=>rm[m]));
+  EXP={name:'ภาค_'+r,sheets:[
+    ['รายเดือน',[['เดือน',...MH,'% ค่างวด รวม'],...ms.map(m=>[m,...MV(rm[m]),am[m]?am[m].pctAmt:''])],'t'+MF+'p'],
+    ['กลุ่ม',[['กลุ่ม','พนักงาน',...MH,'พนักงานแจ้งเตือน',...ms.map(m=>'% ค่างวด '+m)],...gs.map(x=>[x.g,x.n,...MV(x),(aByG.get(x.g)||[]).length,...ms.map(m=>x.byM[m]?x.byM[m].pctAmt:'')])],'tn'+MF+'n'+'p'.repeat(ms.length)]]};
+}
+
+/* ---------- export (.xlsx) ---------- */
+// fmt: one letter per column (t text · n count · m money · p percent · d points) or a function (row,col,value)=>numFmt
+function sheetOf(aoa,fmt){
+  const ws=XLSX.utils.aoa_to_sheet(aoa),Z={n:'#,##0',m:'#,##0.00',p:'0.0%',d:'+0.0;-0.0;0.0'};
+  const rg=XLSX.utils.decode_range(ws['!ref']);
+  for(let R=1;R<=rg.e.r;R++)for(let C=0;C<=rg.e.c;C++){
+    const c=ws[XLSX.utils.encode_cell({r:R,c:C})];if(!c||c.t!=='n')continue;
+    const z=typeof fmt==='function'?fmt(R,C,aoa[R]):Z[(fmt||'')[C]];if(z)c.z=z;
+  }
+  const w=[];aoa.slice(0,300).forEach(r=>r.forEach((v,C)=>{w[C]=Math.max(w[C]||8,Math.min(45,String(v??'').length+3))}));
+  ws['!cols']=w.map(wch=>({wch}));
+  if(aoa.length>1&&typeof fmt==='string')ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:rg.e.r,c:rg.e.c}})};
+  return ws;
+}
+const safeName=s=>String(s).replace(/[^\p{L}\p{M}\p{N} ._-]+/gu,'_').slice(0,80);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function exportBook(name,sheets){
+  if(typeof XLSX==='undefined'){alert('โหลดไลบรารี Excel ไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต');return}
+  const wb=XLSX.utils.book_new();
+  for(const [sn,aoa,fmt] of sheets)XLSX.utils.book_append_sheet(wb,sheetOf(aoa,fmt),sn.slice(0,31));
+  XLSX.writeFile(wb,safeName(`${name}_${today()}`)+'.xlsx');
+}
+function exportMain(){
+  const rows=filtered(),sm=selMonths();if(!rows.length){alert('ไม่มีข้อมูลตามตัวกรอง');return}
+  const a=agg(rows),{es,avg}=enrich(rows),{E,G}=ALL,eA=new Map(E.map(x=>[x.k,x])),gA=new Map(G.map(x=>[x.k,x]));
+  const st=x=>x?(x.sev==='alert'?'แจ้งเตือน':'เฝ้าระวัง'):'';
+  const sum=[['รายงานยอดจัดเก็บ',''],['สร้างเมื่อ',new Date().toLocaleString('th-TH')],['เดือน',sm.join(', ')],['ภาค',regionsAll.filter(r=>F.regions.has(r)).join(', ')],['กลุ่ม',F.group==='all'?'ทุกกลุ่ม':F.group],
+    ['การแสดงชื่อ',maskOn?'ซ่อนนามสกุลบางส่วน (PDPA)':'ชื่อเต็ม — ข้อมูลส่วนบุคคล ควบคุมการเผยแพร่'],['เกณฑ์ % ค่างวด',AL.thr.pctAmt],['เกณฑ์ % สัญญา',AL.thr.pctCnt],['วัดแจ้งเตือนจาก',MLAB[AL.m]],['แจ้งเตือนเมื่อต่ำกว่าเกณฑ์ติดกัน (เดือน)',AL.n],[],
+    ['ตัวชี้วัด','ค่า'],['เป้าค่างวดรวม (บาท)',a.tgt],['เก็บได้ค่างวดรวม (บาท)',a.got],['ขาดเป้า (บาท)',Math.max(0,a.tgt-a.got)],['% ค่างวด',a.pctAmt],['สัญญาทั้งหมด',a.nC],['สัญญาที่เก็บได้',a.nOk],['% สัญญา',a.pctCnt],
+    ['พนักงาน',es.length],['กลุ่ม',new Set(rows.map(r=>r.grp)).size],['พนักงานแจ้งเตือน',E.filter(x=>x.sev==='alert').length],['พนักงานเฝ้าระวัง',E.filter(x=>x.sev==='watch').length],['กลุ่มแจ้งเตือน',G.filter(x=>x.sev==='alert').length],[],
+    ['หมายเหตุ','% คำนวณแบบถ่วงน้ำหนักจากยอดรวม (ไม่ใช่เฉลี่ยของ %) · สถานะเกณฑ์ประเมิน ณ เดือนล่าสุดที่เลือก']];
+  const sumFmt=(R,C,row)=>C!==1?null:/%/.test(row[0])?'0.0%':/บาท/.test(row[0])?'#,##0.00':'#,##0';
+  const bm=byMonth(rows);
+  const mon=[['เดือน',...MH,'พนักงาน'],...sm.filter(m=>bm[m]).map(m=>[m,...MV(bm[m]),new Set(rows.filter(r=>r.m===m).map(r=>r.emp)).size])];
+  const reg=[['ภาค','พนักงาน','กลุ่ม',...MH],...regionsAll.filter(r=>F.regions.has(r)).map(r=>{const v=rows.filter(x=>x.reg===r);return v.length?[r,new Set(v.map(x=>x.emp)).size,new Set(v.map(x=>x.grp)).size,...MV(agg(v))]:null}).filter(Boolean)];
+  const aByG=groupBy(E.filter(x=>x.sev==='alert'),x=>x.grp);
+  const grp=[['ภาค','กลุ่ม','พนักงาน',...MH,'สถานะเกณฑ์','พนักงานแจ้งเตือน',...sm.map(m=>'% ค่างวด '+m)],...[...groupBy(rows,r=>r.grp)].map(([g,v])=>{const bmg=byMonth(v);return [v[v.length-1].reg,g,new Set(v.map(x=>x.emp)).size,...MV(agg(v)),st(gA.get(g)),(aByG.get(g)||[]).length,...sm.map(m=>bmg[m]?bmg[m].pctAmt:'')]}).sort((x,y)=>String(x[0]).localeCompare(y[0],'th',{numeric:true})||String(x[1]).localeCompare(y[1],'th',{numeric:true}))];
+  const emp=[['พนักงาน','ภาค','กลุ่ม','จำนวนเดือน',...MH,'กลุ่มผลงาน',`แนวโน้ม ${MLAB[tMetric]} (จุด)`,'สถานะเกณฑ์','ต่ำกว่าเกณฑ์ติดกัน (เดือน)',...sm.map(m=>'% ค่างวด '+m)],
+    ...es.slice().sort((x,y)=>y.tgt-x.tgt).map(e=>{const x=eA.get(e.emp);return [maskName(e.emp),e.reg,e.grp,e.months,...MV(e),e.q?Q[e.q].n:'',e.tv===null?'':e.tv*100,st(x),x?x.streak:0,...sm.map(m=>e.byM[m]?e.byM[m].pctAmt:'')]})];
+  const alr=[['ระดับ','ชื่อ','ภาค','กลุ่ม','สถานะ','ต่ำกว่าเกณฑ์ติดกัน (เดือน)',`${MLAB[AL.m]} ${sm[sm.length-1]}`,'เกณฑ์','ห่างเกณฑ์ (จุด)',AL.m==='pctAmt'?'ต้องเก็บเพิ่มให้ถึงเกณฑ์ (บาท)':'ต้องเก็บเพิ่มให้ถึงเกณฑ์ (สัญญา)'],
+    ...[...E,...G].map(x=>[x.level==='grp'?'กลุ่ม':'พนักงาน',x.level==='grp'?x.k:maskName(x.k),x.reg,x.grp,st(x),x.streak,x.val,AL.thr[AL.m],-x.gap*100,x.need])];
+  const raw=[['เดือน','พนักงาน','ภาค','กลุ่ม','สัญญาทั้งหมด','สัญญาที่เก็บได้','% สัญญาที่เก็บได้','เป้าค่างวด','เก็บได้ค่างวด','% ที่เก็บได้'],...rows.map(r=>[r.m,maskName(r.emp),r.reg,r.grp,r.nC,r.nOk,r.nC?r.nOk/r.nC:0,r.tgt,r.got,r.tgt?r.got/r.tgt:0])];
+  exportBook(`ยอดจัดเก็บ_${sm[0]}-${sm[sm.length-1]}`,[['สรุป',sum,sumFmt],['รายเดือน',mon,'t'+MF+'n'],['รายภาค',reg,'tnn'+MF],['รายกลุ่ม',grp,'ttn'+MF+'tn'+'p'.repeat(sm.length)],
+    ['รายพนักงาน',emp,'tttn'+MF+'tdtn'+'p'.repeat(sm.length)],['ต่ำกว่าเกณฑ์',alr,AL.m==='pctAmt'?'tttttnppdm':'tttttnppdn'],['ข้อมูลดิบ',raw,'ttttnnpmmp']]);
+}
+
+/* ---------- print ---------- */
+let printing=false,printTheme=null;
+function preparePrint(){
+  if(printing)return;printing=true;closeExMenu();document.body.classList.add('pm');
+  printTheme=theme;if(DARK.has(theme))setTheme('light',false);else render();
+  if(MCUR&&$('modal').classList.contains('show'))show(MCUR);
+  Object.values(charts).forEach(c=>{try{c.resize()}catch(e){}});
+}
+function restorePrint(){
+  if(!printing)return;printing=false;document.body.classList.remove('pm');
+  if(printTheme&&printTheme!==theme)setTheme(printTheme,false);else render();
+  if(MCUR&&$('modal').classList.contains('show'))show(MCUR);
+}
+function doPrint(){preparePrint();setTimeout(()=>window.print(),60)}
+window.addEventListener('beforeprint',preparePrint);
+window.addEventListener('afterprint',restorePrint);
+
+/* ---------- export menu ---------- */
+function closeExMenu(){$('exMenu').classList.remove('show');$('btnExport').setAttribute('aria-expanded','false')}
+$('btnExport').onclick=e=>{e.stopPropagation();const on=!$('exMenu').classList.contains('show');$('exMenu').classList.toggle('show',on);$('btnExport').setAttribute('aria-expanded',String(on))};
+$('exMenu').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;closeExMenu();if(b.dataset.x==='xlsx')exportMain();else doPrint()};
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeExMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExMenu()});
 
 /* ---------- init ---------- */
 buildThemes();
